@@ -3,7 +3,7 @@
 > 基于 [xiaozhi-esp32](https://github.com/78/xiaozhi-esp32) v2.7.0 二次开发，专为 **LCDWiki ES3C28P / NRL 伴侣同构板（240×320 ILI9341V + ES8311 + 16MB Flash + 8MB PSRAM）** 定制。
 > 做了三件原厂固件没做的事：**能看天气万年历的待机页**、**能免费点歌还能放歌时语音切歌**、**网页配置 + 开机自动查更新**。
 
-- **[点这里网页一键刷机](https://aka.doubaocdn.com/s/FEKS2DJgJZ)**（Chrome / Edge 桌面版，需串口）
+- **[点这里网页一键刷机](https://ba4qao.github.io/xiaozhi-esp32s3-lcdwiki/)**（GitHub Pages 固定入口，地址不再变；Chrome / Edge 桌面版，需串口）
 - 开机自动检查新固件 → 屏幕弹窗「立即更新 / 稍后再说」，下载进度就在弹窗里显示  
 - 配置页内置「固件更新」模块，也能手动检查、手动升级  
 
@@ -46,7 +46,10 @@
 
 ### 方式 1：网页一键刷（推荐，全新板子也能刷）
 
-**刷机页地址：<https://aka.doubaocdn.com/s/FEKS2DJgJZ>**
+**刷机页地址（固定入口，永久有效）：<https://ba4qao.github.io/xiaozhi-esp32s3-lcdwiki/>**
+
+> 由 GitHub Pages 托管 `main` 分支的 `/docs` 目录，**地址以后不会变**；每次发版只更新 `docs/manifest.json` 里的 app 路径与版本号。
+> 备用 CDN 镜像（每次发版地址会重新生成）：<https://aka.doubaocdn.com/s/FEKS2DJgJZ>
 
 1. 电脑用 **Chrome / Edge** 打开上面的刷机页
 2. 用 **USB-C 数据线**把板子插到电脑（不是充电线）
@@ -197,9 +200,10 @@ SNTP 自动对时（`ntp.aliyun.com` / `cn.pool.ntp.org`），时区固定东八
 
 1. 改 `main/boards/lcdwiki-es3c28p/fw_update.h` 里的 `FW_VERSION`（例如 `1.0.2`）
 2. 编译出 `build/xiaozhi.bin`，上传到固件托管（本项目用 CDN 直链，上传后拿到 `https://aka.doubaocdn.com/s/xxxx` 这样的地址）
-3. 改本仓库 `fw/version.json` 的 `version`、`url`、`notes` 三个字段（`url` 填第 2 步拿到的直链）
+3. 改本仓库 `fw/version.json` 的 `version`、`url`、`notes` 三个字段（`url` 填第 2 步拿到的直链）；同时把新 bin 地址换进 `docs/manifest.json`
 
 设备下次开机（或配置页点「检查更新」）就会提示更新。注意 jsdelivr 的 12 小时缓存。
+**网页刷机页地址不用动**——它托管在 GitHub Pages，读的是仓库里的 `docs/manifest.json`。
 
 ---
 
@@ -226,7 +230,7 @@ idf.py -p COM6 flash
 ├─ README.md                 本文件
 ├─ CHANGELOG.md              全部更新记录
 ├─ docs/
-│  ├─ index.html             网页刷机页（ESP Web Tools）
+│  ├─ index.html             网页刷机页（GitHub Pages 发布目录）
 │  └─ manifest.json          刷机清单（分区 + 固件地址）
 └─ fw/
    └─ version.json           OTA 版本清单（设备开机来查这个）
@@ -268,11 +272,15 @@ A：酷狗那首歌没有免费源，固件会自动降级到翻唱或推荐歌�
 **Q：分和秒为什么挨这么近？**  
 A：240 px 宽的屏放 3 组数字必须精打细算。v1.0.3 起按参考图重排：**时↔分留大间隔（约 50 px）、分↔秒紧贴（16 px）**，秒字号比时分小一号、底边对齐分钟底边；三组都是内容自适应宽度 + 链式排版，位数变多也不会叠字。
 
+**Q：刷机页地址以后还会变吗？**  
+A：不会了。刷机页已经挂到 GitHub Pages（仓库 Settings → Pages，源为 `main` 分支 `/docs`），地址固定为 <https://ba4qao.github.io/xiaozhi-esp32s3-lcdwiki/>，发版只换 `docs/manifest.json` 和 `fw/version.json`。
+
 ---
 
 ## 在线刷机 / 固件下载
 
-- 网页一键刷机：**<https://aka.doubaocdn.com/s/FEKS2DJgJZ>**（Chrome / Edge 桌面版）
+- 网页一键刷机（**固定入口**）：<https://ba4qao.github.io/xiaozhi-esp32s3-lcdwiki/>
+- 备用 CDN 镜像（每次发版地址会变）：<https://aka.doubaocdn.com/s/FEKS2DJgJZ>
 - 刷机清单（分区表 + 各 bin 直链）：<https://aka.doubaocdn.com/s/Prs3hw3KZv>
 - 固件直链（app，0x20000）：<https://aka.doubaocdn.com/s/4qliRVU71c>
 - OTA 版本清单：<https://cdn.jsdelivr.net/gh/ba4qao/xiaozhi-esp32s3-lcdwiki@main/fw/version.json>
