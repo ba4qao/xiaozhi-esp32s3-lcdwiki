@@ -3,11 +3,11 @@
 > 基于 [xiaozhi-esp32](https://github.com/78/xiaozhi-esp32) v2.7.0 二次开发，专为 **LCDWiki ES3C28P / NRL 伴侣同构板（240×320 ILI9341V + ES8311 + 16MB Flash + 8MB PSRAM）** 定制。
 > 做了三件原厂固件没做的事：**能看天气万年历的待机页**、**能免费点歌还能放歌时语音切歌**、**网页配置 + 开机自动查更新**。
 
-- **[点这里网页一键刷机](https://aka.doubaocdn.com/s/fTVFX9qzfm)**（Chrome / Edge 桌面版，需串口）
+- **[点这里网页一键刷机](https://aka.doubaocdn.com/s/FEKS2DJgJZ)**（Chrome / Edge 桌面版，需串口）
 - 开机自动检查新固件 → 屏幕弹窗「立即更新 / 稍后再说」，下载进度就在弹窗里显示  
 - 配置页内置「固件更新」模块，也能手动检查、手动升级  
 
-<img src="https://aka.doubaocdn.com/s/BXZbOQSPP1" width="240" alt="待机页">
+<img src="https://aka.doubaocdn.com/s/4qkIOGXdVF" width="240" alt="待机页">
 
 ---
 
@@ -15,7 +15,7 @@
 
 | 分类 | 功能 |
 | --- | --- |
-| 待机页 | 时分秒（加粗大数字）、年月日 + 星期、农历（含干支/生肖）、节假日倒计时 + 放假区间、宜 / 忌（滚动显示）、城市 + 空气指数圆章 + AQI 等级、天气图形、温度/湿度竖条贴屏幕最下沿、顶栏 WiFi / IP / 电池百分比 |
+| 待机页 | 时分秒（窄体大数字：时分 76px / 秒 50px，时白分橙秒红，时/分大间隔、分/秒紧贴底边）、年月日 + 星期、农历（含干支/生肖）、节假日倒计时 + 放假区间、宜 / 忌（滚动显示）、城市 + 空气指数圆章 + AQI 等级、天气图形、温度/湿度竖条贴屏幕最下沿（湿度一组靠右）、顶栏 WiFi / IP 胶囊 / 电池图标+百分比整体靠右、节假日胶囊粉色+白字 |
 | 语音 | 唤醒词「你好小智」直接对话，**不用点屏幕**；唤醒词可改成任意拼音 |
 | 音乐 | 对讲机式点歌：说「播放薛之谦的歌」放整个歌手歌单，说「播放歌曲」随机推荐；支持歌词、彩色音柱、`下一首` / `停止播放` / `大点声` **本地离线口令**（不联网也能识别） |
 | 对话 | 唤醒后对话框显示「我说的话 / 小智的回复」聊天记录 |
@@ -28,11 +28,11 @@
 
 | 待机页（天气 + 万年历） | 音乐播放页 |
 | --- | --- |
-| <img src="https://aka.doubaocdn.com/s/BXZbOQSPP1" width="240"> | <img src="https://aka.doubaocdn.com/s/QhqBNl5Y0i" width="240"> |
+| <img src="https://aka.doubaocdn.com/s/4qkIOGXdVF" width="240"> | <img src="https://aka.doubaocdn.com/s/QhqBNl5Y0i" width="240"> |
 
 | 开机发现新固件（立即更新 / 稍后再说） | 网页配置页 |
 | --- | --- |
-| <img src="https://aka.doubaocdn.com/s/5ESJOgCbt0" width="240"> | <img src="https://aka.doubaocdn.com/s/oxqM9itU3p" width="240"> |
+| <img src="https://aka.doubaocdn.com/s/5ESJOgCbt0" width="240"> | <img src="https://aka.doubaocdn.com/s/IByU7U1go4" width="240"> |
 
 | 弹窗内直接显示下载进度（不跳转别的页面） | 待机页顶栏 / 底部细节 |
 | --- | --- |
@@ -46,7 +46,7 @@
 
 ### 方式 1：网页一键刷（推荐，全新板子也能刷）
 
-**刷机页地址：<https://aka.doubaocdn.com/s/fTVFX9qzfm>**
+**刷机页地址：<https://aka.doubaocdn.com/s/FEKS2DJgJZ>**
 
 1. 电脑用 **Chrome / Edge** 打开上面的刷机页
 2. 用 **USB-C 数据线**把板子插到电脑（不是充电线）
@@ -173,16 +173,16 @@ SNTP 自动对时（`ntp.aliyun.com` / `cn.pool.ntp.org`），时区固定东八
 ### 工作方式
 
 1. 开机联网后请求 `version.json`
-2. 比较版本号，比当前新 → 屏幕弹窗「发现新固件（最新 vY / 当前 vX）」，两个按钮「立即更新 / 稍后再说」
-3. 点「立即更新」→ **就在这个弹窗里**显示进度条 +「正在下载 N% 请勿断电」，不再跳转到其他页面；新 app.bin 写入 **另一个 app 分区**（A/B 双分区），完成后自动重启
-4. 下载失败不会影响正在运行的旧固件（分区表里 `ota_0` / `ota_1` 各 4MB），弹窗会变红提示「更新失败，稍后可重试」并恢复按钮，可重试或稍后再更新
+2. 比较版本号，比当前新 → 屏幕弹窗「发现新固件 vX → vY，立即更新 / 稍后再说」
+3. 点「立即更新」→ 下载新的 app.bin 写入 **另一个 app 分区**（A/B 双分区），完成后自动重启
+4. 下载失败不会影响正在运行的旧固件（分区表里 `ota_0` / `ota_1` 各 4MB）
 
 ### version.json 格式
 
 ```json
 {
-  "version": "1.0.2",
-  "url": "https://……/xiaozhi-app.bin",
+  "version": "1.0.3",
+  "url": "https://aka.doubaocdn.com/s/4qliRVU71c",
   "notes": "修复歌词间距；新增 XX"
 }
 ```
@@ -232,7 +232,7 @@ idf.py -p COM6 flash
    └─ version.json           OTA 版本清单（设备开机来查这个）
 ```
 
-**完整板级源码包（含中文字库、农历表）**：<https://aka.doubaocdn.com/s/PI7RAK2xqL>（1.1 MB zip，解压后放进 `main/boards/lcdwiki-es3c28p/`）
+**完整板级源码包（含中文字库、农历表）**：<https://aka.doubaocdn.com/s/jziTu7Zj7b>（1.1 MB zip，解压后放进 `main/boards/lcdwiki-es3c28p/`）
 
 ```
 lcdwiki-es3c28p/
@@ -243,7 +243,7 @@ lcdwiki-es3c28p/
 ├─ almanac_table.h        1900–2100 农历查表
 ├─ fw_update.cc/.h        OTA 检查与升级
 ├─ font_cjk16.inc         黑体加粗中文字库（lv_font_conv 生成）
-├─ font_num72/36/30.inc   大号数字字库
+├─ font_num76/50/72/36/30.inc 数字字库（76/50 = 当前时分秒）
 └─ config.h / config.json 引脚与屏幕参数
 ```
 
@@ -266,15 +266,15 @@ A：和风 Key 没填 / 额度用完 / Host 填错（要用自己账号的专属
 A：酷狗那首歌没有免费源，固件会自动降级到翻唱或推荐歌单；如果一直卡住，说明网络到酷狗不通，换个网络试试。
 
 **Q：分和秒为什么挨这么近？**  
-A：240 px 宽的屏放 3 组数字必须精打细算。现在时分秒用**固定槽位**排版（时 0~100、分 100~204、秒 194 起并抬高一行），既不互相压字，也不会压到下面的日期 / 星期。
+A：240 px 宽的屏放 3 组数字必须精打细算。v1.0.3 起按参考图重排：**时↔分留大间隔（约 50 px）、分↔秒紧贴（16 px）**，秒字号比时分小一号、底边对齐分钟底边；三组都是内容自适应宽度 + 链式排版，位数变多也不会叠字。
 
 ---
 
 ## 在线刷机 / 固件下载
 
-- 网页一键刷机：**<https://aka.doubaocdn.com/s/fTVFX9qzfm>**（Chrome / Edge 桌面版）
-- 刷机清单（分区表 + 各 bin 直链）：<https://aka.doubaocdn.com/s/KbLzg72GWV>
-- 固件直链（app，0x20000）：<https://aka.doubaocdn.com/s/rVwkTjIz5F>
+- 网页一键刷机：**<https://aka.doubaocdn.com/s/FEKS2DJgJZ>**（Chrome / Edge 桌面版）
+- 刷机清单（分区表 + 各 bin 直链）：<https://aka.doubaocdn.com/s/Prs3hw3KZv>
+- 固件直链（app，0x20000）：<https://aka.doubaocdn.com/s/4qliRVU71c>
 - OTA 版本清单：<https://cdn.jsdelivr.net/gh/ba4qao/xiaozhi-esp32s3-lcdwiki@main/fw/version.json>
 
 ## 致谢
@@ -288,3 +288,4 @@ A：240 px 宽的屏放 3 组数字必须精打细算。现在时分秒用**固�
 
 代码部分沿用 xiaozhi-esp32 的 MIT 许可；界面与板级改动（BA4QAO 自研部分）同样 MIT。  
 **固件按现状提供，刷机有风险，自担。**
+
