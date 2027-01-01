@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小智 · ESP32-S3 2.8 寸屏自研固件 v1.0.1 | 网页刷机</title>
+<style>
+  :root{ --bg:#0f1115; --card:#181b22; --line:#2a2f3a; --txt:#e8ecf3; --dim:#98a2b3; --green:#19c37d; }
+  *{box-sizing:border-box}
+  body{margin:0;padding:0 18px 60px;background:radial-gradient(1200px 600px at 50% -10%,#1b2432 0%,var(--bg) 55%);color:var(--txt);font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased;}
+  .wrap{max-width:860px;margin:0 auto}
+  header{padding:54px 0 22px;text-align:center}
+  .badge{display:inline-block;padding:5px 12px;border-radius:999px;font-size:12px;letter-spacing:.5px;color:#9ff0c4;background:rgba(25,195,125,.12);border:1px solid rgba(25,195,125,.35)}
+  h1{font-size:30px;margin:16px 0 8px;font-weight:800;letter-spacing:.5px}
+  .sub{color:var(--dim);font-size:14px;line-height:1.9}
+  .card{background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,0)),var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 22px 24px;margin:18px 0;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+  .card h2{font-size:16px;margin:0 0 14px;display:flex;align-items:center;gap:9px}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green)}
+  ol{margin:0;padding-left:20px;color:#cfd6e4;font-size:14px;line-height:2.1}
+  ol b{color:#fff}
+  .install{display:flex;flex-direction:column;align-items:center;gap:14px;margin:8px 0 4px}
+  esp-web-install-button{--esp-tools-button-color:var(--green);--esp-tools-button-text-color:#06231a;}
+  esp-web-install-button button{font-size:16px!important;font-weight:800!important;padding:14px 42px!important}
+  .hint{font-size:13px;color:var(--dim);text-align:center;line-height:1.8}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .k{font-size:12px;color:var(--dim)}
+  .v{font-size:14px;font-weight:700;color:#fff;margin-top:3px;word-break:break-all}
+  .spec{background:#12151b;border:1px dashed var(--line);border-radius:12px;padding:14px 16px}
+  pre{background:#0b0d12;border:1px solid var(--line);border-radius:12px;padding:14px;overflow:auto;font-size:12.5px;color:#b9c4d6}
+  a{color:#7cc4ff;text-decoration:none}
+  a:hover{text-decoration:underline}
+  footer{text-align:center;color:#5f6a7d;font-size:12px;margin-top:26px;line-height:1.9}
+  .shots{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+  .shots img{width:180px;border-radius:12px;border:1px solid var(--line)}
+  .shot-cap{font-size:12px;color:var(--dim);text-align:center;margin-top:6px}
+  @media(max-width:560px){.grid{grid-template-columns:1fr}h1{font-size:24px}.shots img{width:46%}}
+</style>
+<script type="module" src="https://unpkg.com/esp-web-tools@10.1.1/dist/web/install-button.js?module"></script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="badge">BA4QAO 自研固件 · v1.0.1</span>
+    <h1>小智 · ESP32-S3 2.8 寸屏</h1>
+    <div class="sub">
+      240×320 ILI9341V · ES8311 · 16MB Flash / 8MB PSRAM<br>
+      天气万年历待机页 · 免费点歌 · 语音唤醒直连对话 · 网页配置 · 开机自动查更新
+    </div>
+  </header>
+
+  <div class="card">
+    <h2><span class="dot"></span>网页一键刷机（推荐）</h2>
+    <div class="install">
+      <esp-web-install-button manifest="https://aka.doubaocdn.com/s/tFVy4ugp8C"></esp-web-install-button>
+    </div>
+    <div class="hint">只支持 <b>Chrome / Edge 桌面版</b>（Web Serial），手机浏览器不行</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="dot"></span>三步刷完</h2>
+    <ol>
+      <li>用 <b>数据线</b>（不是充电线）把板子插到电脑，设备管理器里能看到 <b>COM 口</b></li>
+      <li>点上面的绿色按钮 → 选 <b>USB 串行设备 (COMx)</b> → 再点「安装」</li>
+      <li>等进度 100%，板子自动重启；顶栏出现 <b>设备 IP</b> 就说明进网了</li>
+    </ol>
+    <div class="hint" style="margin-top:10px">
+      首次刷入会自动擦除 Flash，请先把 TF 卡里的东西留个备份；刷不进去就把串口驱动重装一次再试。
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="dot"></span>界面预览</h2>
+    <div class="shots">
+      <div><img src="https://aka.doubaocdn.com/s/z8lUtnP6Lx" alt="待机页"><div class="shot-cap">待机页：天气 + 万年历</div></div>
+      <div><img src="https://aka.doubaocdn.com/s/QhqBNl5Y0i" alt="播放页"><div class="shot-cap">音乐播放页</div></div>
+      <div><img src="https://aka.doubaocdn.com/s/G9QFGfswrH" alt="更新弹窗"><div class="shot-cap">开机发现新固件</div></div>
+      <div><img src="https://aka.doubaocdn.com/s/oxqM9itU3p" alt="配置页"><div class="shot-cap">网页配置页</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="dot"></span>刷完怎么用</h2>
+    <div class="grid" style="margin-bottom:14px">
+      <div class="spec"><div class="k">配置页（直接输设备 IP，不用加端口）</div><div class="v">http://192.168.x.x</div></div>
+      <div class="spec"><div class="k">唤醒词</div><div class="v">你好小智（可改拼音）</div></div>
+    </div>
+    <ol>
+      <li>浏览器打开顶栏那个 IP → 配置页：扫描选 WiFi、填城市名（经纬度自动算）</li>
+      <li>和风天气 Key / Host 填进「天气 / 万年历」卡片（免费申请，见 README）</li>
+      <li>说「你好小智」直接对话；说「播放薛之谦的歌」开始放歌，说「下一首 / 停止播放」切歌停歌</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2><span class="dot"></span>分区与固件直链（手工 esptool 刷）</h2>
+    <pre>esptool.py --chip esp32s3 -p COM6 -b 921600 write_flash \
+  0x0      bootloader.bin \
+  0x8000   partition-table.bin \
+  0xd000   ota_data_initial.bin \
+  0x20000  xiaozhi-app.bin \
+  0x800000 assets.bin</pre>
+    <div class="grid" style="margin-top:12px">
+      <div class="spec"><div class="k">bootloader.bin → 0x0</div><div class="v"><a href="https://aka.doubaocdn.com/s/8svOee0WEh">下载</a></div></div>
+      <div class="spec"><div class="k">partition-table.bin → 0x8000</div><div class="v"><a href="https://aka.doubaocdn.com/s/cmFNN4o7UV">下载</a></div></div>
+      <div class="spec"><div class="k">ota_data_initial.bin → 0xd000</div><div class="v"><a href="https://aka.doubaocdn.com/s/dx6aJMIMxF">下载</a></div></div>
+      <div class="spec"><div class="k">xiaozhi-app.bin → 0x20000</div><div class="v"><a href="https://aka.doubaocdn.com/s/4z7Njh7Hsa">下载</a></div></div>
+      <div class="spec"><div class="k">assets.bin → 0x800000</div><div class="v"><a href="https://aka.doubaocdn.com/s/CKWZQC83K6">下载</a></div></div>
+      <div class="spec"><div class="k">OTA 版本清单 version.json</div><div class="v"><a href="https://cdn.jsdelivr.net/gh/ba4qao/xiaozhi-esp32s3-lcdwiki@main/fw/version.json">查看</a></div></div>
+    </div>
+  </div>
+
+  <footer>
+    仓库：<a href="https://github.com/ba4qao/xiaozhi-esp32s3-lcdwiki">github.com/ba4qao/xiaozhi-esp32s3-lcdwiki</a><br>
+    固件按现状提供，刷机有风险，自担 · MIT
+  </footer>
+</div>
+</body>
+</html>
