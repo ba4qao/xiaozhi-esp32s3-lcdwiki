@@ -3,11 +3,11 @@
 > 基于 [xiaozhi-esp32](https://github.com/78/xiaozhi-esp32) v2.7.0 二次开发，专为 **LCDWiki ES3C28P / NRL 伴侣同构板（240×320 ILI9341V + ES8311 + 16MB Flash + 8MB PSRAM）** 定制。
 > 做了三件原厂固件没做的事：**能看天气万年历的待机页**、**能免费点歌还能放歌时语音切歌**、**网页配置 + 开机自动查更新**。
 
-- **[点这里网页一键刷机](https://aka.doubaocdn.com/s/LRQXowJT2j)**（Chrome / Edge 桌面版，需串口）
-- 开机自动检查新固件 → 屏幕弹窗「立即更新 / 稍后再说」  
+- **[点这里网页一键刷机](https://aka.doubaocdn.com/s/fTVFX9qzfm)**（Chrome / Edge 桌面版，需串口）
+- 开机自动检查新固件 → 屏幕弹窗「立即更新 / 稍后再说」，下载进度就在弹窗里显示  
 - 配置页内置「固件更新」模块，也能手动检查、手动升级  
 
-<img src="https://aka.doubaocdn.com/s/z8lUtnP6Lx" width="240" alt="待机页">
+<img src="https://aka.doubaocdn.com/s/BXZbOQSPP1" width="240" alt="待机页">
 
 ---
 
@@ -20,7 +20,7 @@
 | 音乐 | 对讲机式点歌：说「播放薛之谦的歌」放整个歌手歌单，说「播放歌曲」随机推荐；支持歌词、彩色音柱、`下一首` / `停止播放` / `大点声` **本地离线口令**（不联网也能识别） |
 | 对话 | 唤醒后对话框显示「我说的话 / 小智的回复」聊天记录 |
 | 配置 | 网页后台（直接输设备 IP，80 端口）；WiFi 扫描选网、城市只填城市名自动算经纬度、唤醒词、电池分压比、点歌、**固件更新** |
-| 更新 | 开机自动查 `version.json`，有新版弹窗；配置页可手动检查 / 升级；OTA 写入另一个 app 分区，失败不影响旧版本 |
+| 更新 | 开机自动查 `version.json`，有新版弹窗，**弹窗里直接显示下载进度条**（不跳页面）；配置页可手动检查 / 升级；OTA 写入另一个 app 分区，失败不影响旧版本 |
 
 ---
 
@@ -28,11 +28,15 @@
 
 | 待机页（天气 + 万年历） | 音乐播放页 |
 | --- | --- |
-| <img src="https://aka.doubaocdn.com/s/z8lUtnP6Lx" width="240"> | <img src="https://aka.doubaocdn.com/s/QhqBNl5Y0i" width="240"> |
+| <img src="https://aka.doubaocdn.com/s/BXZbOQSPP1" width="240"> | <img src="https://aka.doubaocdn.com/s/QhqBNl5Y0i" width="240"> |
 
 | 开机发现新固件（立即更新 / 稍后再说） | 网页配置页 |
 | --- | --- |
-| <img src="https://aka.doubaocdn.com/s/G9QFGfswrH" width="240"> | <img src="https://aka.doubaocdn.com/s/oxqM9itU3p" width="240"> |
+| <img src="https://aka.doubaocdn.com/s/5ESJOgCbt0" width="240"> | <img src="https://aka.doubaocdn.com/s/oxqM9itU3p" width="240"> |
+
+| 弹窗内直接显示下载进度（不跳转别的页面） | 待机页顶栏 / 底部细节 |
+| --- | --- |
+| <img src="https://aka.doubaocdn.com/s/KPdkvuwlsh" width="240"> | 电池图标 + 百分比整体靠右、湿度图标 + 百分比贴右边、节假日胶囊粉色 + 白字 |
 
 > 截图由固件自带的 `/shot` 接口从屏幕上直接抓取（240×320 → 放大 2 倍），不是 P 图。
 
@@ -42,7 +46,7 @@
 
 ### 方式 1：网页一键刷（推荐，全新板子也能刷）
 
-**刷机页地址：<https://aka.doubaocdn.com/s/LRQXowJT2j>**
+**刷机页地址：<https://aka.doubaocdn.com/s/fTVFX9qzfm>**
 
 1. 电脑用 **Chrome / Edge** 打开上面的刷机页
 2. 用 **USB-C 数据线**把板子插到电脑（不是充电线）
@@ -169,15 +173,15 @@ SNTP 自动对时（`ntp.aliyun.com` / `cn.pool.ntp.org`），时区固定东八
 ### 工作方式
 
 1. 开机联网后请求 `version.json`
-2. 比较版本号，比当前新 → 屏幕弹窗「发现新固件 vX → vY，立即更新 / 稍后再说」
-3. 点「立即更新」→ 下载新的 app.bin 写入 **另一个 app 分区**（A/B 双分区），完成后自动重启
-4. 下载失败不会影响正在运行的旧固件（分区表里 `ota_0` / `ota_1` 各 4MB）
+2. 比较版本号，比当前新 → 屏幕弹窗「发现新固件（最新 vY / 当前 vX）」，两个按钮「立即更新 / 稍后再说」
+3. 点「立即更新」→ **就在这个弹窗里**显示进度条 +「正在下载 N% 请勿断电」，不再跳转到其他页面；新 app.bin 写入 **另一个 app 分区**（A/B 双分区），完成后自动重启
+4. 下载失败不会影响正在运行的旧固件（分区表里 `ota_0` / `ota_1` 各 4MB），弹窗会变红提示「更新失败，稍后可重试」并恢复按钮，可重试或稍后再更新
 
 ### version.json 格式
 
 ```json
 {
-  "version": "1.0.1",
+  "version": "1.0.2",
   "url": "https://……/xiaozhi-app.bin",
   "notes": "修复歌词间距；新增 XX"
 }
@@ -268,9 +272,9 @@ A：240 px 宽的屏放 3 组数字必须精打细算。现在时分秒用**固�
 
 ## 在线刷机 / 固件下载
 
-- 网页一键刷机：**<https://aka.doubaocdn.com/s/LRQXowJT2j>**（Chrome / Edge 桌面版）
-- 刷机清单（分区表 + 各 bin 直链）：<https://aka.doubaocdn.com/s/tFVy4ugp8C>
-- 固件直链（app，0x20000）：<https://aka.doubaocdn.com/s/4z7Njh7Hsa>
+- 网页一键刷机：**<https://aka.doubaocdn.com/s/fTVFX9qzfm>**（Chrome / Edge 桌面版）
+- 刷机清单（分区表 + 各 bin 直链）：<https://aka.doubaocdn.com/s/KbLzg72GWV>
+- 固件直链（app，0x20000）：<https://aka.doubaocdn.com/s/rVwkTjIz5F>
 - OTA 版本清单：<https://cdn.jsdelivr.net/gh/ba4qao/xiaozhi-esp32s3-lcdwiki@main/fw/version.json>
 
 ## 致谢
