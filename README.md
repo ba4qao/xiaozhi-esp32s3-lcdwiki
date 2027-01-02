@@ -2,7 +2,7 @@
 
 > 基于 [xiaozhi-esp32](https://github.com/78/xiaozhi-esp32) v2.7.0 二次开发，现在支持两块板：
 > - **2.8 寸 LCDWiki ES3C28P**（240×320 ILI9341V · ES8311 · 16MB Flash / 8MB PSRAM）——全功能验证过
-> - **4.0 寸 全动 ES3C40P**（320×480 ST7796S · FT6336U 触摸 · ES8311）——同一套界面按屏等比放大，新版实机待验证
+> - **4.0 寸 全动 ES3C40P**（320×480 ST7796S · FT6336U 触摸 · ES8311）——同一套界面按屏等比放大，实机已跑起来（湿度错位已修）
 >
 > 做了三件原厂固件没做的事：**能看天气万年历的待机页**、**能免费点歌还能放歌时语音切歌（歌词不串歌）**、**网页配置 + 开机自动查更新**。
 
@@ -22,7 +22,7 @@
 | 语音 | 唤醒词「你好小智」直接对话，**不用点屏幕**；唤醒词可改成任意拼音 |
 | 音乐 | 对讲机式点歌：说「播放薛之谦的歌」放整个歌手歌单，说「播放歌曲」随机推荐；支持歌词（**只认同名同歌手，对不上就显示暂无歌词，绝不串歌**）、彩色音柱、`下一首` / `停止播放` / `大点声` **本地离线口令**（不联网也能识别） |
 | 对话 | 唤醒后对话框显示「我说的话 / 小智的回复」聊天记录 |
-| 配置 | 网页后台（直接输设备 IP，80 端口）；WiFi 扫描选网、城市只填城市名自动算经纬度、唤醒词、电池分压比、点歌、**固件更新** |
+| 配置 | 网页后台（直接输设备 IP，80 端口）；WiFi 扫描选网、城市只填城市名自动算经纬度、唤醒词、电池分压比、点歌、**画面方向（正常 / 180° 倒装）**、**固件更新** |
 | 更新 | 开机自动查 `version.json`，有新版弹窗，**弹窗里直接显示下载进度条**（不跳页面）；配置页可手动检查 / 升级；OTA 写入另一个 app 分区，失败不影响旧版本 |
 
 ---
@@ -32,7 +32,7 @@
 | 板子 | 屏幕 | 触摸 | 选哪个型号 | 状态 |
 | --- | --- | --- | --- | --- |
 | LCDWiki **ES3C28P** / NRL 伴侣同构 | 2.8" 240×320 ILI9341V | FT6336G | 2.8 寸 | 全功能实机验证 |
-| 全动 **ES3C40P**（Quandong 4.0） | 4.0" 320×480 ST7796S | FT6336U | 4.0 寸 | 编译通过，实机待验证 |
+| 全动 **ES3C40P**（Quandong 4.0） | 4.0" 320×480 ST7796S | FT6336U | 4.0 寸 | 已上机，界面正常（湿度错位已修） |
 
 4.0 寸的界面不是「另写一套」，而是把 2.8 寸的 240×320 设计稿按屏幕实际分辨率**等比换算坐标**（字号保持像素尺寸不放大，两种屏 PPI 接近，视觉大小一致），所以两边版式完全一样，改一处两边都生效。
 
@@ -40,6 +40,8 @@
 - 功放使能 IO1：原厂资料写的是**低电平使能**，这里先按高电平使能配；如果刷完放歌没声音，把 `AUDIO_CODEC_PA_PIN` 改成 `GPIO_NUM_NC` 再试
 - 电池检测：原厂没公开 4.0 寸的 ADC 引脚，暂时沿用 2.8 寸的 GPIO9，电量百分比可能不准
 - 触摸：FT6336U 仍按 0x38 地址
+
+> 1.0.7 已修：4.0 寸待机页湿度「跑」到屏幕中间的问题——湿度那一组的 y 偏移原来写成了绝对像素（`lv_obj_align(..., 294)`），没跟屏幕高度一起换算，320×480 上就被放到了 61% 高度。现在改用 `SYp(294)`，温度和湿度回到最底部同一行。
 
 ---
 
@@ -54,6 +56,7 @@
 | <img src="https://aka.doubaocdn.com/s/MUgZGEd6CH" width="420"> | <img src="https://aka.doubaocdn.com/s/5ESJOgCbt0" width="240"> |
 
 > 前两张截图由固件自带的 `/shot` 接口从屏幕上直接抓取（240×320 → 放大 2 倍），不是 P 图；配置页截图是浏览器直接打开设备 IP 抓的。
+> 配置页截图那张还是 1.0.6 拍的，1.0.7 多了一格「画面方向（正常 / 180° 倒装）」，实机刷完会换成新图。
 
 ---
 
@@ -104,6 +107,30 @@ esptool.py --chip esp32s3 -p COM6 -b 921600 write_flash \
 
 > 也可以直接对设备说「把城市改成南京」「把唤醒词改成你好小豆」，设备会自己改配置并回答你。
 
+### 画面方向（1.0.7 新增）
+
+配置页最后一格「画面方向」：
+
+- **正常（默认）**：屏幕朝上
+- **180° 倒装**：上下翻转，适合外壳装反 / 想换个方向摆
+- 选完点「保存并重启设备」生效，**触摸坐标会跟着一起翻转**，不用另调
+- 也可以在板子上长按 BOOT 键循环切 4 种方向（0°/镜像/镜像/180°），一样会存进设备
+
+### 固件里不带任何人的账号和数据（重要）
+
+**这版开始，固件出厂是「干净的」**，里面没有作者的：
+
+| 不带的东西 | 存在哪 | 谁填 |
+| --- | --- | --- |
+| WiFi SSID / 密码 | 设备 NVS（刷机不覆盖） | 你自己在配置页扫自己的路由器 |
+| 和风天气 API Key / Host | 设备 NVS（默认空） | 你自己去 dev.qweather.com 免费申请 |
+| 聚合数据（万年历）Key | 设备 NVS（默认空） | 可选，不填走离线万年历 |
+| 城市 / 经纬度 | 设备 NVS（默认空） | 你填自己的城市，经纬度自动解析 |
+| 小智账号 | 不在固件里 | 开机屏幕显示 6 位**激活码**，去 xiaozhi.me 绑你自己的账号 |
+
+> 没填 Key 时屏幕上天气 / AQI 显示 `--`、城市显示「未设置城市」，农历宜忌照样离线可用。
+> 同理，**作者自己的设备配置也不会被带到你的板子上**——刷同一个 bin，各用各的账号。
+
 ---
 
 ## 六、数据是怎么来的（每一项都写清楚）
@@ -123,7 +150,7 @@ esptool.py --chip esp32s3 -p COM6 -b 921600 write_flash \
 1. 打开 https://console.qweather.com ，注册 / 登录（个人免费版够用）
 2. 「项目管理」→「创建项目」→ 类型选 **Web API**
 3. 项目里能看到 **API KEY**（一串 32 位字符）
-4. 「设置」→ 看你的 **API Host**，形如 `mm4ewwm22d.re.qweatherapi.com`
+4. 「设置」→ 看你的 **API Host**，形如 `abcxyz.re.qweatherapi.com`（每个人都不一样）
    > 现在和风给每个账号分配独立 Host，**必须填自己的**，不要用公共 `devapi.qweather.com`
 5. 把 **Key** 和 **Host** 填进配置页对应输入框，城市填中文城市名
 
@@ -207,7 +234,7 @@ SNTP 自动对时（`ntp.aliyun.com` / `cn.pool.ntp.org`），时区固定东八
 
 ```json
 {
-  "version": "1.0.6",
+  "version": "1.0.7",
   "url": "https://aka.doubaocdn.com/s/xxxx",
   "notes": "这次改了什么"
 }
@@ -266,8 +293,8 @@ idf.py -DSDKCONFIG_DEFAULTS="sdkconfig.defaults;sdkconfig.defaults.esp32s3;sdkco
 
 **板级源码包**（含中文字库、农历表）：
 
-- 2.8 寸：`main/boards/lcdwiki-es3c28p/` — <https://aka.doubaocdn.com/s/MVbavpuUpf>
-- 4.0 寸：`main/boards/ba4qao-es3c40p/`（外壳）+ `main/boards/lcdwiki-es3c28p/`（实体，4.0 用 `#include` 复用）— <https://aka.doubaocdn.com/s/NwqdHC72xV>
+- 2.8 寸：`main/boards/lcdwiki-es3c28p/` — <https://aka.doubaocdn.com/s/qygaiUdhQN>
+- 4.0 寸：`main/boards/ba4qao-es3c40p/`（外壳）+ `main/boards/lcdwiki-es3c28p/`（实体，4.0 用 `#include` 复用）— <https://aka.doubaocdn.com/s/5EfUBSN167>
 
 ```
 lcdwiki-es3c28p/
@@ -314,10 +341,10 @@ A：240 px 宽的屏放 3 组数字必须精打细算：时↔分留大间隔、
 ## 在线刷机 / 固件下载
 
 - 网页一键刷机（**固定入口**）：<https://ba4qao.github.io/xiaozhi-esp32s3-lcdwiki/>
-- 2.8 寸刷机清单：<https://aka.doubaocdn.com/s/UoUIQUGPKq>
-- 4.0 寸刷机清单：<https://aka.doubaocdn.com/s/DwXyFOpERA>
-- 固件直链（2.8 寸 app，0x20000）：<https://aka.doubaocdn.com/s/yCzgnNFTbi>
-- 固件直链（4.0 寸 app，0x20000）：<https://aka.doubaocdn.com/s/7oiCltZBvo>
+- 2.8 寸刷机清单：<https://ba4qao.github.io/xiaozhi-esp32s3-lcdwiki/manifest.json>
+- 4.0 寸刷机清单：<https://ba4qao.github.io/xiaozhi-esp32s3-lcdwiki/manifest40.json>
+- 固件直链（2.8 寸 app，0x20000）：<https://aka.doubaocdn.com/s/Ssyd3RH4Vb>
+- 固件直链（4.0 寸 app，0x20000）：<https://aka.doubaocdn.com/s/VV2DpJNVdY>
 - OTA 版本清单：<https://cdn.jsdelivr.net/gh/ba4qao/xiaozhi-esp32s3-lcdwiki@main/fw/version.json>
 
 ## 致谢
