@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>小智 · ESP32-S3 2.8 寸屏自研固件 v1.0.3 | 网页刷机</title>
+<title>小智 · 自研固件 1.0.6 | 网页刷机（2.8 寸 / 4.0 寸）</title>
 <style>
   :root{
     --bg:#0f1115; --card:#181b22; --line:#2a2f3a; --txt:#e8ecf3; --dim:#98a2b3;
@@ -15,7 +15,7 @@
     color:var(--txt); font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
     -webkit-font-smoothing:antialiased;
   }
-  .wrap{max-width:860px;margin:0 auto}
+  .wrap{max-width:880px;margin:0 auto}
   header{padding:54px 0 22px;text-align:center}
   .badge{
     display:inline-block;padding:5px 12px;border-radius:999px;font-size:12px;letter-spacing:.5px;
@@ -48,27 +48,54 @@
   .shots{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
   .shots img{width:180px;border-radius:12px;border:1px solid var(--line)}
   .shot-cap{font-size:12px;color:var(--dim);text-align:center;margin-top:6px}
-  @media(max-width:560px){.grid{grid-template-columns:1fr}h1{font-size:24px}.shots img{width:46%}}
+  .models{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:2px 0 18px}
+  .model{
+    cursor:pointer;border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:#12151b;
+    transition:.18s;position:relative
+  }
+  .model:hover{border-color:#3d4757}
+  .model .m-title{font-size:15px;font-weight:800;color:#fff;display:flex;align-items:center;gap:8px}
+  .model .m-desc{font-size:12.5px;color:var(--dim);line-height:1.8;margin-top:6px}
+  .model .tick{opacity:0;color:var(--green);font-weight:800}
+  .model.active{border-color:var(--green);background:linear-gradient(180deg,rgba(25,195,125,.14),rgba(25,195,125,.04))}
+  .model.active .tick{opacity:1}
+  .tag{font-size:11px;padding:2px 7px;border-radius:999px;border:1px solid rgba(245,165,36,.4);color:var(--amber);background:rgba(245,165,36,.1)}
+  .tag.new{border-color:rgba(25,195,125,.45);color:#9ff0c4;background:rgba(25,195,125,.12)}
+  .cur{font-size:13px;color:var(--dim);text-align:center;margin:0 0 12px}
+  .cur b{color:#fff}
+  @media(max-width:640px){.grid{grid-template-columns:1fr}.models{grid-template-columns:1fr}h1{font-size:24px}.shots img{width:46%}}
 </style>
 <script type="module" src="https://unpkg.com/esp-web-tools@10.1.1/dist/web/install-button.js?module"></script>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <span class="badge">BA4QAO 自研固件 · v1.0.3</span>
-    <h1>小智 · ESP32-S3 2.8 寸屏</h1>
+    <span class="badge">BA4QAO 自研固件 · 1.0.6</span>
+    <h1>小智 · ESP32-S3 自研固件</h1>
     <div class="sub">
-      240×320 ILI9341V · ES8311 · 16MB Flash / 8MB PSRAM<br>
-      天气万年历待机页 · 免费点歌 · 语音唤醒直连对话 · 网页配置 · 开机自动查更新
+      天气万年历待机页 · 免费点歌（三源歌词校验）· 语音唤醒直连对话 · 网页配置 · 开机自动查更新<br>
+      支持两块板：<b>2.8 寸 LCDWiki ES3C28P</b> / <b>4.0 寸 全动 ES3C40P</b>
     </div>
   </header>
 
   <div class="card">
-    <h2><span class="dot"></span>网页一键刷机（推荐）</h2>
-    <div class="install">
-      <esp-web-install-button manifest="https://aka.doubaocdn.com/s/Prs3hw3KZv"></esp-web-install-button>
+    <h2><span class="dot"></span>第一步：选你的板子</h2>
+    <div class="models">
+      <div class="model active" data-model="m28">
+        <div class="m-title">2.8 寸 <span class="tag">LCDWiki ES3C28P</span><span class="tick">✓</span></div>
+        <div class="m-desc">240×320 ILI9341V · ES8311 · 16MB Flash / 8MB PSRAM<br>我自己一直在用的那块，功能全量验证过</div>
+      </div>
+      <div class="model" data-model="m40">
+        <div class="m-title">4.0 寸 <span class="tag new">全动 ES3C40P</span><span class="tick">✓</span></div>
+        <div class="m-desc">320×480 ST7796S · FT6336U 触摸 · ES8311<br>同一套界面按屏等比放大，<span class="warn">新版，实机待验证</span></div>
+      </div>
     </div>
-    <div class="hint">只支持 <b>Chrome / Edge 桌面版</b>（Web Serial），手机浏览器不行</div>
+    <div class="cur">当前选择：<b id="modelName">2.8 寸 LCDWiki ES3C28P</b></div>
+
+    <div class="install">
+      <esp-web-install-button id="installer" manifest="https://aka.doubaocdn.com/s/UoUIQUGPKq"></esp-web-install-button>
+    </div>
+    <div class="hint">只支持 <b>Chrome / Edge 桌面版</b>（Web Serial），手机浏览器不行 · 换型号后按钮会自动切到对应固件</div>
   </div>
 
   <div class="card">
@@ -84,27 +111,19 @@
   </div>
 
   <div class="card">
-    <h2><span class="dot"></span>界面预览</h2>
+    <h2><span class="dot"></span>界面预览（2.8 寸实机截图）</h2>
     <div class="shots">
       <div>
-        <img src="https://aka.doubaocdn.com/s/4qkIOGXdVF" alt="待机页">
-        <div class="shot-cap">待机页：天气 + 万年历</div>
+        <img src="https://aka.doubaocdn.com/s/edFHe01RF8" alt="待机页">
+        <div class="shot-cap">待机页：天气 + 万年历 + 宜忌滚动</div>
       </div>
       <div>
-        <img src="https://aka.doubaocdn.com/s/QhqBNl5Y0i" alt="播放页">
-        <div class="shot-cap">音乐播放页</div>
+        <img src="https://aka.doubaocdn.com/s/lWpAd0CyUk" alt="播放页">
+        <div class="shot-cap">音乐播放页：歌词 + 彩色音柱</div>
       </div>
       <div>
-        <img src="https://aka.doubaocdn.com/s/5ESJOgCbt0" alt="更新弹窗">
-        <div class="shot-cap">开机发现新固件</div>
-      </div>
-      <div>
-        <img src="https://aka.doubaocdn.com/s/KPdkvuwlsh" alt="下载进度">
-        <div class="shot-cap">弹窗内直接显示下载进度</div>
-      </div>
-      <div>
-        <img src="https://aka.doubaocdn.com/s/IByU7U1go4" alt="配置页">
-        <div class="shot-cap">网页配置页</div>
+        <img src="https://aka.doubaocdn.com/s/MUgZGEd6CH" alt="配置页">
+        <div class="shot-cap">网页配置页（输设备 IP 直接进）</div>
       </div>
     </div>
   </div>
@@ -118,12 +137,13 @@
     <ol>
       <li>浏览器打开顶栏那个 IP → 配置页：扫描选 WiFi、填城市名（经纬度自动算）</li>
       <li>和风天气 Key / Host 填进「天气 / 万年历」卡片（免费申请，见 README）</li>
-      <li>说「你好小智」直接对话；说「播放薛之谦的歌」开始放歌，说「下一首 / 停止播放」切歌停歌</li>
+      <li>说「你好小智」直接对话；说「播放薛之谦的歌」整位歌手连播，说「下一首 / 停止播放」切歌停歌</li>
     </ol>
   </div>
 
   <div class="card">
-    <h2><span class="dot"></span>分区与固件直链（手工 esptool 刷）</h2>
+    <h2><span class="dot"></span>固件直链（手工 esptool 刷）</h2>
+    <div class="cur" style="text-align:left">下面的 app、源码包会跟着上面的型号切换；bootloader / 分区表 / 字库与唤醒词资源两块板通用。</div>
     <pre>esptool.py --chip esp32s3 -p COM6 -b 921600 write_flash \
   0x0      bootloader.bin \
   0x8000   partition-table.bin \
@@ -131,13 +151,13 @@
   0x20000  xiaozhi-app.bin \
   0x800000 assets.bin</pre>
     <div class="grid" style="margin-top:12px">
-      <div class="spec"><div class="k">bootloader.bin → 0x0</div><div class="v"><a href="https://aka.doubaocdn.com/s/8svOee0WEh">下载</a></div></div>
-      <div class="spec"><div class="k">partition-table.bin → 0x8000</div><div class="v"><a href="https://aka.doubaocdn.com/s/cmFNN4o7UV">下载</a></div></div>
-      <div class="spec"><div class="k">ota_data_initial.bin → 0xd000</div><div class="v"><a href="https://aka.doubaocdn.com/s/dx6aJMIMxF">下载</a></div></div>
-      <div class="spec"><div class="k">xiaozhi-app.bin → 0x20000</div><div class="v"><a href="https://aka.doubaocdn.com/s/4qliRVU71c">下载</a></div></div>
-      <div class="spec"><div class="k">assets.bin → 0x800000</div><div class="v"><a href="https://aka.doubaocdn.com/s/CKWZQC83K6">下载</a></div></div>
-      <div class="spec"><div class="k">板级源码 lcdwiki-es3c28p-src.zip</div><div class="v"><a href="https://aka.doubaocdn.com/s/jziTu7Zj7b">下载</a></div></div>
-      <div class="spec"><div class="k">OTA 版本清单 version.json</div><div class="v"><a href="https://cdn.jsdelivr.net/gh/ba4qao/xiaozhi-esp32s3-lcdwiki@main/fw/version.json">查看</a></div></div>
+      <div class="spec"><div class="k">bootloader.bin → 0x0</div><div class="v"><a href="https://aka.doubaocdn.com/s/bk0pJczcuC">下载</a></div></div>
+      <div class="spec"><div class="k">partition-table.bin → 0x8000</div><div class="v"><a href="https://aka.doubaocdn.com/s/8AhgRVxbbC">下载</a></div></div>
+      <div class="spec"><div class="k">ota_data_initial.bin → 0xd000</div><div class="v"><a href="https://aka.doubaocdn.com/s/AYWskDx3m0">下载</a></div></div>
+      <div class="spec"><div class="k">xiaozhi-app.bin → 0x20000</div><div class="v"><a id="appLink" href="https://aka.doubaocdn.com/s/yCzgnNFTbi">下载（2.8 寸）</a></div></div>
+      <div class="spec"><div class="k">assets.bin → 0x800000</div><div class="v"><a href="https://aka.doubaocdn.com/s/SKXI8VCMak">下载</a></div></div>
+      <div class="spec"><div class="k">板级源码包</div><div class="v"><a id="srcLink" href="https://aka.doubaocdn.com/s/MVbavpuUpf">下载（2.8 寸）</a></div></div>
+      <div class="spec"><div class="k">OTA 版本清单 version.json</div><div class="v"><a id="verLink" href="https://cdn.jsdelivr.net/gh/ba4qao/xiaozhi-esp32s3-lcdwiki@main/fw/version.json">查看</a></div></div>
     </div>
   </div>
 
@@ -146,5 +166,48 @@
     固件按现状提供，刷机有风险，自担 · MIT
   </footer>
 </div>
+
+<script>
+  const MODELS = {
+    m28: {
+      name: "2.8 寸 LCDWiki ES3C28P",
+      manifest: "https://aka.doubaocdn.com/s/UoUIQUGPKq",
+      app: ["https://aka.doubaocdn.com/s/yCzgnNFTbi", "下载（2.8 寸）"],
+      src: ["https://aka.doubaocdn.com/s/MVbavpuUpf", "下载（2.8 寸）"],
+      ver: "https://cdn.jsdelivr.net/gh/ba4qao/xiaozhi-esp32s3-lcdwiki@main/fw/version.json"
+    },
+    m40: {
+      name: "4.0 寸 全动 ES3C40P",
+      manifest: "https://aka.doubaocdn.com/s/DwXyFOpERA",
+      app: ["https://aka.doubaocdn.com/s/7oiCltZBvo", "下载（4.0 寸）"],
+      src: ["https://aka.doubaocdn.com/s/NwqdHC72xV", "下载（4.0 寸）"],
+      ver: "https://cdn.jsdelivr.net/gh/ba4qao/xiaozhi-esp32s3-lcdwiki@main/fw/version40.json"
+    }
+  };
+  let current = "m28";
+
+  function render() {
+    const m = MODELS[current];
+    document.getElementById("modelName").textContent = m.name;
+    document.querySelectorAll(".model").forEach(el => {
+      el.classList.toggle("active", el.dataset.model === current);
+    });
+    const old = document.getElementById("installer");
+    const fresh = document.createElement("esp-web-install-button");
+    fresh.id = "installer";
+    fresh.setAttribute("manifest", m.manifest);
+    old.replaceWith(fresh);
+    const a = document.getElementById("appLink");
+    a.href = m.app[0]; a.textContent = m.app[1];
+    const s = document.getElementById("srcLink");
+    s.href = m.src[0]; s.textContent = m.src[1];
+    document.getElementById("verLink").href = m.ver;
+  }
+
+  document.querySelectorAll(".model").forEach(el => {
+    el.addEventListener("click", () => { current = el.dataset.model; render(); });
+  });
+  render();
+</script>
 </body>
 </html>
