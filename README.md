@@ -1,13 +1,16 @@
-# 小智 · ESP32-S3 2.8 寸屏自研固件（BA4QAO）
+# 小智 · ESP32-S3 自研固件（BA4QAO）
 
-> 基于 [xiaozhi-esp32](https://github.com/78/xiaozhi-esp32) v2.7.0 二次开发，专为 **LCDWiki ES3C28P / NRL 伴侣同构板（240×320 ILI9341V + ES8311 + 16MB Flash + 8MB PSRAM）** 定制。
-> 做了三件原厂固件没做的事：**能看天气万年历的待机页**、**能免费点歌还能放歌时语音切歌**、**网页配置 + 开机自动查更新**。
+> 基于 [xiaozhi-esp32](https://github.com/78/xiaozhi-esp32) v2.7.0 二次开发，现在支持两块板：
+> - **2.8 寸 LCDWiki ES3C28P**（240×320 ILI9341V · ES8311 · 16MB Flash / 8MB PSRAM）——全功能验证过
+> - **4.0 寸 全动 ES3C40P**（320×480 ST7796S · FT6336U 触摸 · ES8311）——同一套界面按屏等比放大，新版实机待验证
+>
+> 做了三件原厂固件没做的事：**能看天气万年历的待机页**、**能免费点歌还能放歌时语音切歌（歌词不串歌）**、**网页配置 + 开机自动查更新**。
 
-- **[点这里网页一键刷机](https://ba4qao.github.io/xiaozhi-esp32s3-lcdwiki/)**（GitHub Pages 固定入口，地址不再变；Chrome / Edge 桌面版，需串口）
-- 开机自动检查新固件 → 屏幕弹窗「立即更新 / 稍后再说」，下载进度就在弹窗里显示  
-- 配置页内置「固件更新」模块，也能手动检查、手动升级  
+- **[点这里网页一键刷机](https://ba4qao.github.io/xiaozhi-esp32s3-lcdwiki/)**（GitHub Pages 固定入口，地址不再变；页面上先选 2.8 寸 / 4.0 寸，按钮自动切到对应固件）
+- 开机自动检查新固件 → 屏幕弹窗「立即更新 / 稍后再说」，下载进度就在弹窗里显示
+- 配置页内置「固件更新」模块，也能手动检查、手动升级
 
-<img src="https://aka.doubaocdn.com/s/4qkIOGXdVF" width="240" alt="待机页">
+<img src="https://aka.doubaocdn.com/s/edFHe01RF8" width="240" alt="待机页">
 
 ---
 
@@ -17,50 +20,62 @@
 | --- | --- |
 | 待机页 | 时分秒（窄体大数字：时分 76px / 秒 50px，时白分橙秒红，时/分大间隔、分/秒紧贴底边）、年月日 + 星期、农历（含干支/生肖）、节假日倒计时 + 放假区间、宜 / 忌（滚动显示）、城市 + 空气指数圆章 + AQI 等级、天气图形、温度/湿度竖条贴屏幕最下沿（湿度一组靠右）、顶栏 WiFi / IP 胶囊 / 电池图标+百分比整体靠右、节假日胶囊粉色+白字 |
 | 语音 | 唤醒词「你好小智」直接对话，**不用点屏幕**；唤醒词可改成任意拼音 |
-| 音乐 | 对讲机式点歌：说「播放薛之谦的歌」放整个歌手歌单，说「播放歌曲」随机推荐；支持歌词、彩色音柱、`下一首` / `停止播放` / `大点声` **本地离线口令**（不联网也能识别） |
+| 音乐 | 对讲机式点歌：说「播放薛之谦的歌」放整个歌手歌单，说「播放歌曲」随机推荐；支持歌词（**只认同名同歌手，对不上就显示暂无歌词，绝不串歌**）、彩色音柱、`下一首` / `停止播放` / `大点声` **本地离线口令**（不联网也能识别） |
 | 对话 | 唤醒后对话框显示「我说的话 / 小智的回复」聊天记录 |
 | 配置 | 网页后台（直接输设备 IP，80 端口）；WiFi 扫描选网、城市只填城市名自动算经纬度、唤醒词、电池分压比、点歌、**固件更新** |
 | 更新 | 开机自动查 `version.json`，有新版弹窗，**弹窗里直接显示下载进度条**（不跳页面）；配置页可手动检查 / 升级；OTA 写入另一个 app 分区，失败不影响旧版本 |
 
 ---
 
-## 二、界面预览
+## 二、板型
 
-| 待机页（天气 + 万年历） | 音乐播放页 |
-| --- | --- |
-| <img src="https://aka.doubaocdn.com/s/4qkIOGXdVF" width="240"> | <img src="https://aka.doubaocdn.com/s/QhqBNl5Y0i" width="240"> |
+| 板子 | 屏幕 | 触摸 | 选哪个型号 | 状态 |
+| --- | --- | --- | --- | --- |
+| LCDWiki **ES3C28P** / NRL 伴侣同构 | 2.8" 240×320 ILI9341V | FT6336G | 2.8 寸 | 全功能实机验证 |
+| 全动 **ES3C40P**（Quandong 4.0） | 4.0" 320×480 ST7796S | FT6336U | 4.0 寸 | 编译通过，实机待验证 |
 
-| 开机发现新固件（立即更新 / 稍后再说） | 网页配置页 |
-| --- | --- |
-| <img src="https://aka.doubaocdn.com/s/5ESJOgCbt0" width="240"> | <img src="https://aka.doubaocdn.com/s/IByU7U1go4" width="240"> |
+4.0 寸的界面不是「另写一套」，而是把 2.8 寸的 240×320 设计稿按屏幕实际分辨率**等比换算坐标**（字号保持像素尺寸不放大，两种屏 PPI 接近，视觉大小一致），所以两边版式完全一样，改一处两边都生效。
 
-| 弹窗内直接显示下载进度（不跳转别的页面） | 待机页顶栏 / 底部细节 |
-| --- | --- |
-| <img src="https://aka.doubaocdn.com/s/KPdkvuwlsh" width="240"> | 电池图标 + 百分比整体靠右、湿度图标 + 百分比贴右边、节假日胶囊粉色 + 白字 |
-
-> 截图由固件自带的 `/shot` 接口从屏幕上直接抓取（240×320 → 放大 2 倍），不是 P 图。
+**4.0 寸待验证的点**（`main/boards/ba4qao-es3c40p/config.h`）：
+- 功放使能 IO1：原厂资料写的是**低电平使能**，这里先按高电平使能配；如果刷完放歌没声音，把 `AUDIO_CODEC_PA_PIN` 改成 `GPIO_NUM_NC` 再试
+- 电池检测：原厂没公开 4.0 寸的 ADC 引脚，暂时沿用 2.8 寸的 GPIO9，电量百分比可能不准
+- 触摸：FT6336U 仍按 0x38 地址
 
 ---
 
-## 三、刷机（三种方式，选一种）
+## 三、界面预览（2.8 寸实机截图）
+
+| 待机页（天气 + 万年历） | 音乐播放页（歌词 + 彩色音柱） |
+| --- | --- |
+| <img src="https://aka.doubaocdn.com/s/edFHe01RF8" width="240"> | <img src="https://aka.doubaocdn.com/s/lWpAd0CyUk" width="240"> |
+
+| 网页配置页（840px 两列） | 开机发现新固件 / 弹窗内下载进度 |
+| --- | --- |
+| <img src="https://aka.doubaocdn.com/s/MUgZGEd6CH" width="420"> | <img src="https://aka.doubaocdn.com/s/5ESJOgCbt0" width="240"> |
+
+> 前两张截图由固件自带的 `/shot` 接口从屏幕上直接抓取（240×320 → 放大 2 倍），不是 P 图；配置页截图是浏览器直接打开设备 IP 抓的。
+
+---
+
+## 四、刷机（三种方式，选一种）
 
 ### 方式 1：网页一键刷（推荐，全新板子也能刷）
 
 **刷机页地址（固定入口，永久有效）：<https://ba4qao.github.io/xiaozhi-esp32s3-lcdwiki/>**
 
-> 由 GitHub Pages 托管 `main` 分支的 `/docs` 目录，**地址以后不会变**；每次发版只更新 `docs/manifest.json` 里的 app 路径与版本号。
-> 备用 CDN 镜像（每次发版地址会重新生成）：<https://aka.doubaocdn.com/s/FEKS2DJgJZ>
+> 由 GitHub Pages 托管 `main` 分支的 `/docs` 目录，**地址以后不会变**；每次发版只更新 `docs/manifest.json`（2.8 寸）、`docs/manifest40.json`（4.0 寸）里的 app 路径与版本号。
 
-1. 电脑用 **Chrome / Edge** 打开上面的刷机页
-2. 用 **USB-C 数据线**把板子插到电脑（不是充电线）
-3. 点「Connect」，选 `USB 串行设备 (COMx)`，点「安装」
-4. 等进度到 100%，板子自动重启
+1. 电脑用 **Chrome / Edge** 打开刷机页
+2. 先选板子：**2.8 寸** 或 **4.0 寸**（页面会自动把刷机按钮切到对应固件）
+3. 用 **USB-C 数据线**把板子插到电脑（不是充电线）
+4. 点按钮 → 选 `USB 串行设备 (COMx)` → 点「安装」，等进度 100%，板子自动重启
 
 > 页面用的是 [ESP Web Tools](https://esphome.github.io/esp-web-tools/)，会按分区写入 bootloader / 分区表 / app / 资源包，**不需要装 ESP-IDF**。
 
 ### 方式 2：命令行（已经装了 ESP-IDF 的人）
 
 ```bash
+# 2.8 寸：app 用 2.8 的 bin；4.0 寸换成 4.0 的 bin，其余四个文件两块板通用
 esptool.py --chip esp32s3 -p COM6 -b 921600 write_flash \
   0x0      bootloader.bin \
   0x8000   partition-table.bin \
@@ -72,10 +87,11 @@ esptool.py --chip esp32s3 -p COM6 -b 921600 write_flash \
 ### 方式 3：已经跑了老版本 → 直接 OTA
 
 配置页 →「固件更新」→「检查更新」→ 有新版就点「立即更新」；或者等下次开机自动弹窗。
+（2.8 寸查 `fw/version.json`，4.0 寸查 `fw/version40.json`，两边不会互相刷错固件。）
 
 ---
 
-## 四、第一次上手
+## 五、第一次上手
 
 1. 刷完开机，屏幕顶栏会显示 **设备 IP**（例如 `192.168.31.12`）
 2. 手机 / 电脑连同一个 WiFi，浏览器直接输入这个 IP（**不用加端口**）→ 打开配置页
@@ -90,7 +106,7 @@ esptool.py --chip esp32s3 -p COM6 -b 921600 write_flash \
 
 ---
 
-## 五、数据是怎么来的（每一项都写清楚）
+## 六、数据是怎么来的（每一项都写清楚）
 
 ### 1. 天气 / 空气（和风天气，免费）
 
@@ -115,27 +131,35 @@ esptool.py --chip esp32s3 -p COM6 -b 921600 write_flash \
 
 经纬度不用你算：配置页只填城市名，设备启动时调 GeoAPI 拿经纬度并写进 NVS（`weather` 命名空间），之后直接用。
 
+> 天况文案是接口原文，例如接口给「晴间多云」，屏上就显示「晴间多云」，不会自己改成「晴转多云」（改文案需要日预报，这套免费 Key 取不到日预报接口）。
+
 ### 2. 万年历 / 农历 / 节假日 / 宜忌（完全离线）
 
 - 农历、干支、生肖、节气、传统节日：内置 `almanac_table.h` 查表（1900–2100），不联网
-- 法定节假日与放假区间：内置表（含调休），按国家法定天数算，例如元旦 1 天也按 3 天放假区间显示
+- 法定节假日与放假区间：内置表（含调休），按国家法定天数算
 - 宜 / 忌：内置离线表，不够显示时自动滚动
-- 原来用聚合数据万年历接口，额度耗尽后已全部离线化，**不需要任何 Key**
+- 全部离线化，**不需要任何 Key**
 
-### 3. 免费点歌（酷狗公开接口，不要 Key）
+### 3. 免费点歌（酷狗 / 酷我 / 网易云公开接口，不要 Key）
 
 | 步骤 | 接口 |
 | --- | --- |
-| 搜歌 | `http://mobilecdn.kugou.com/api/v3/search/song?format=json&keyword=关键词&page=1&pagesize=15` |
-| 取播放地址 | `http://m.kugou.com/app/i/getSongInfo.php?cmd=playInfo&hash={hash}` |
-| 取歌词 | `http://krcs.kugou.com/search?ver=1&man=yes&client=mobi&keyword=&duration=&hash={hash}` → `http://lyrics.kugou.com/download?ver=1&client=pc&id=..&accesskey=..&fmt=lrc&charset=utf8` |
+| 搜歌 | 酷狗 `mobilecdn.kugou.com/api/v3/search/song`、酷我 `search.kuwo.cn/r.s`、网易云 `music.163.com/api/search/get/web` |
+| 取播放地址 | 酷狗 `m.kugou.com/app/i/getSongInfo.php?cmd=playInfo&hash=`、酷我 `antiserver.kuwo.cn/anti.s`、网易云 `music.163.com/song/media/outer/url?id=` |
+| 取歌词 | 酷狗 `krcs.kugou.com/search` → `lyrics.kugou.com/download` |
+
+**歌词防串歌（v1.0.6 重点修复）**：以前直接取酷狗候选列表第一条，于是《数鸭子》会显示《孤勇者》的歌词。现在改成逐条打分再决定用不用：
+
+- 歌名完全相同 +100，名字对不上直接跳过
+- 歌手对得上 +50，对不上 -30
+- 时长差 ≤6 秒 +30，差 25 秒以上 -80（防止同名翻唱/片段）
+- 总分低于 70 → 这首**不显示歌词**（宁可「暂无歌词」也不张冠李戴）
+- LRC 里的「歌名 - 歌手」标题行自动丢掉
+- 换歌瞬间先清空上一首歌词，前奏期间显示省略号
+
+> 咪咕源已失效（接口返回 `PE参数格式错误`），已从兜底链摘掉，起歌更快；QQ 音乐免登录拿不到播放直链，只用来核对原唱元数据。汽水 / 洛雪 / 千千 / 豆瓣 / 九天 / 9ku / HiFiNi / 5sing 等实测没有可用直链，不再接。
 
 - 解码：`esp_audio_simple_dec` 解 MP3 → 24 kHz 重采样 → ES8311 输出
-- 版权原因，酷狗上一部分原唱不提供免费直链（返回 VIP），固件做了**三级退源**：
-  1. 先找原唱
-  2. 原唱无源 → 同名翻唱 / Live 版
-  3. 还是没有 → 随机推荐歌单（热门歌曲 / 华语流行 / 经典老歌 / 抖音热歌 / 轻音乐 / 民谣 / 情歌 / 粤语金曲）
-- 所以「播放周杰伦」可能会放到翻唱版，这不是 bug，是免费源就这么点东西
 
 ### 4. 时间
 
@@ -143,7 +167,7 @@ SNTP 自动对时（`ntp.aliyun.com` / `cn.pool.ntp.org`），时区固定东八
 
 ---
 
-## 六、语音怎么用
+## 七、语音怎么用
 
 ### 唤醒
 直接说 **「你好小智」**（或你自定义的唤醒词），屏幕出现「我在，请说」，然后说话即可，**不用碰屏幕**。
@@ -158,24 +182,23 @@ SNTP 自动对时（`ntp.aliyun.com` / `cn.pool.ntp.org`），时区固定东八
 | 下一首 / 切歌 | 切到歌单下一首 |
 | 大点声 / 小点声 | 音量 ±10 |
 
-> 这些口令是本地关键词识别（和唤醒词同一套解码器），**不联网、不经过云端 ASR**，所以放歌时也一定能用。
-
 ### 点歌规则
 
 | 你说 | 行为 |
 | --- | --- |
-| 播放薛之谦的歌 | 建 15 首歌单循环放，`下一首` 依次切 |
+| 播放薛之谦的歌 | 建歌单循环放，`下一首` 依次切 |
 | 播放晴天 | 只放这一首，放完回待机 |
 | 播放歌曲 / 随便来点 | 随机推荐歌单 |
+| 来点儿歌 | 儿歌电台歌单 |
 | 音量调到 50 | 音乐音量设成 50% |
 
 ---
 
-## 七、固件自动更新（OTA）
+## 八、固件自动更新（OTA）
 
 ### 工作方式
 
-1. 开机联网后请求 `version.json`
+1. 开机联网后请求 `version.json`（2.8 寸）/ `version40.json`（4.0 寸）
 2. 比较版本号，比当前新 → 屏幕弹窗「发现新固件 vX → vY，立即更新 / 稍后再说」
 3. 点「立即更新」→ 下载新的 app.bin 写入 **另一个 app 分区**（A/B 双分区），完成后自动重启
 4. 下载失败不会影响正在运行的旧固件（分区表里 `ota_0` / `ota_1` 各 4MB）
@@ -184,116 +207,127 @@ SNTP 自动对时（`ntp.aliyun.com` / `cn.pool.ntp.org`），时区固定东八
 
 ```json
 {
-  "version": "1.0.3",
-  "url": "https://aka.doubaocdn.com/s/4qliRVU71c",
-  "notes": "修复歌词间距；新增 XX"
+  "version": "1.0.6",
+  "url": "https://aka.doubaocdn.com/s/xxxx",
+  "notes": "这次改了什么"
 }
 ```
 
-- 默认地址：`https://cdn.jsdelivr.net/gh/ba4qao/xiaozhi-esp32s3-lcdwiki@main/fw/version.json`
-  - 用 jsdelivr 而不是 `raw.githubusercontent.com` 的原因：**国内很多网络直连 raw 会被拒**（我这边实测设备 `ESP_ERR_HTTP_CONNECT`），jsdelivr 通
-  - 代价：jsdelivr 对 `@main` 有约 **12 小时缓存**，所以发版后设备最多要等半天才看到；急着升级就把配置页的检查地址换成你自己的服务器
-- 配置页「固件更新 → 固件检查地址」可以改成你自己的地址（支持 http / https）
-- 固件本体放 CDN（`https://aka.doubaocdn.com/s/...`），带 302 跳转也能正常下载（固件里已处理跳转 + 给 version.json 请求加了时间戳参数）
+- 2.8 寸默认：`https://cdn.jsdelivr.net/gh/ba4qao/xiaozhi-esp32s3-lcdwiki@main/fw/version.json`
+- 4.0 寸默认：`https://cdn.jsdelivr.net/gh/ba4qao/xiaozhi-esp32s3-lcdwiki@main/fw/version40.json`
+- 用 jsdelivr 而不是 `raw.githubusercontent.com`：国内很多网络直连 raw 会被拒，jsdelivr 通；代价是约 12 小时缓存
+- 配置页「固件更新 → 固件检查地址」可以改成你自己的地址
 
 ### 发新版本怎么做（三步）
 
-1. 改 `main/boards/lcdwiki-es3c28p/fw_update.h` 里的 `FW_VERSION`（例如 `1.0.2`）
-2. 编译出 `build/xiaozhi.bin`，上传到固件托管（本项目用 CDN 直链，上传后拿到 `https://aka.doubaocdn.com/s/xxxx` 这样的地址）
-3. 改本仓库 `fw/version.json` 的 `version`、`url`、`notes` 三个字段（`url` 填第 2 步拿到的直链）；同时把新 bin 地址换进 `docs/manifest.json`
-
-设备下次开机（或配置页点「检查更新」）就会提示更新。注意 jsdelivr 的 12 小时缓存。
-**网页刷机页地址不用动**——它托管在 GitHub Pages，读的是仓库里的 `docs/manifest.json`。
+1. 改 `main/boards/lcdwiki-es3c28p/fw_update.h` 里的 `FW_VERSION`
+2. 编译出 `build/xiaozhi.bin`（2.8）/ `build40/xiaozhi.bin`（4.0），上传拿到 CDN 直链
+3. 改 `fw/version.json` / `fw/version40.json` 的 `version`、`url`、`notes`；同时换 `docs/manifest.json` / `docs/manifest40.json` 里的 app 路径
 
 ---
 
-## 八、编译（想自己改代码）
+## 九、编译（想自己改代码）
 
 ```bash
 # ESP-IDF v6.1（xtensa-esp-elf 15.2）
 cd esp32s3-xiaozhi-fw
-idf.py set-target esp32s3
-idf.py build
-idf.py -p COM6 flash
+
+# 2.8 寸
+idf.py -DSDKCONFIG_DEFAULTS="sdkconfig.defaults;sdkconfig.defaults.esp32s3;sdkconfig.board" build
+
+# 4.0 寸（换板型 + 独立 build 目录，别把 2.8 的产物覆盖掉）
+idf.py -DSDKCONFIG_DEFAULTS="sdkconfig.defaults;sdkconfig.defaults.esp32s3;sdkconfig.board.es3c40p" \
+       -DSDKCONFIG=sdkconfig.es3c40p -B build40 set-target esp32s3
+idf.py -DSDKCONFIG_DEFAULTS="sdkconfig.defaults;sdkconfig.defaults.esp32s3;sdkconfig.board.es3c40p" \
+       -DSDKCONFIG=sdkconfig.es3c40p -B build40 build
 ```
 
+- 板型在 `main/Kconfig.projbuild` 里选（`BOARD_TYPE_LCDWIKI_ES3C28P` / `BOARD_TYPE_BA4QAO_ES3C40P`），`main/CMakeLists.txt` 用它选板级目录
 - 分区表：`partitions/v2/16m.csv`（app 各 4MB，assets 8MB）
 - 资源包（中文语音提示 + 唤醒模型）在 `0x800000`，改语言 / 换唤醒词后需要重打 `assets.bin`
-- 中文字库用 **黑体加粗**（`Dengb.ttf` → `font_cjk16.inc`），不要换细体，小屏上细体糊
+- 中文字库用 **黑体加粗**（`Dengb.ttf` → `font_cjk16.inc`），不要换细体，小屏上细体糊；字库里已补全中文/全角标点
 
 ---
 
-## 九、目录结构（本仓库）
+## 十、目录结构（本仓库）
 
 ```
 .
-├─ README.md                 本文件
-├─ CHANGELOG.md              全部更新记录
+├─ README.md                     本文件
+├─ CHANGELOG.md                  全部更新记录
 ├─ docs/
-│  ├─ index.html             网页刷机页（GitHub Pages 发布目录）
-│  └─ manifest.json          刷机清单（分区 + 固件地址）
+│  ├─ index.html                网页刷机页（GitHub Pages 发布目录，带型号选择）
+│  ├─ manifest.json             2.8 寸刷机清单（分区 + 固件地址）
+│  └─ manifest40.json           4.0 寸刷机清单
 └─ fw/
-   └─ version.json           OTA 版本清单（设备开机来查这个）
+   ├─ version.json              2.8 寸 OTA 清单
+   └─ version40.json            4.0 寸 OTA 清单
 ```
 
-**完整板级源码包（含中文字库、农历表）**：<https://aka.doubaocdn.com/s/jziTu7Zj7b>（1.1 MB zip，解压后放进 `main/boards/lcdwiki-es3c28p/`）
+**板级源码包**（含中文字库、农历表）：
+
+- 2.8 寸：`main/boards/lcdwiki-es3c28p/` — <https://aka.doubaocdn.com/s/MVbavpuUpf>
+- 4.0 寸：`main/boards/ba4qao-es3c40p/`（外壳）+ `main/boards/lcdwiki-es3c28p/`（实体，4.0 用 `#include` 复用）— <https://aka.doubaocdn.com/s/NwqdHC72xV>
 
 ```
 lcdwiki-es3c28p/
-├─ lcdwiki-es3c28p.cc/.h  板级初始化、配置页、音乐播放器、看门狗
-├─ status_page.cc/.h      待机页 / 播放页 / 对话浮层 / 更新弹窗
+├─ lcdwiki-es3c28p.cc/.h  板级初始化、配置页、音乐播放器（三源 + 歌词打分）、看门狗
+├─ status_page.cc/.h      待机页 / 播放页 / 对话浮层 / 更新弹窗（含 240×320 → 实际分辨率的缩放层）
 ├─ weather_service.cc/.h  和风天气 + AQI
 ├─ almanac_local.h        农历 / 节假日 / 宜忌（离线）
 ├─ almanac_table.h        1900–2100 农历查表
 ├─ fw_update.cc/.h        OTA 检查与升级
-├─ font_cjk16.inc         黑体加粗中文字库（lv_font_conv 生成）
-├─ font_num76/50/72/36/30.inc 数字字库（76/50 = 当前时分秒）
+├─ font_cjk16.inc         黑体加粗中文字库（含中文标点）
+├─ font_num76/50/72/36/30.inc 数字字库
 └─ config.h / config.json 引脚与屏幕参数
-```
 
-> 刷机用的 5 个 `.bin` 也不走仓库（GitHub 不适合放 4MB 二进制），统一放在 CDN 直链上，地址写在 `docs/manifest.json` 里；想换托管只要改那个文件。
+ba4qao-es3c40p/           4.0 寸外壳：只放 config.h（4.0 引脚 + 320×480 + ST7796）并 include 上面那份实现
+```
 
 ---
 
-## 十、常见问题
+## 十一、常见问题
 
-**Q：网页刷机页说「浏览器不支持」？**  
+**Q：网页刷机页说「浏览器不支持」？**
 A：必须 Chrome / Edge 桌面版 89+，Firefox / Safari 不支持 Web Serial。
 
-**Q：连不上 WiFi，屏幕一直显示配置模式？**  
+**Q：刷机页上选错了板子会怎样？**
+A：两块板的分区表和资源包完全一样，只有 app 不同；选错就是界面尺寸不对（240×320 的固件刷到 320×480 上会空一块 / 只画左上角），重新选对再刷一次即可。
+
+**Q：连不上 WiFi，屏幕一直显示配置模式？**
 A：长按 BOOT 键进配网，或手机连设备热点配网；配好重启。
 
-**Q：AQI 显示 `--`？**  
+**Q：AQI 显示 `--`？**
 A：和风 Key 没填 / 额度用完 / Host 填错（要用自己账号的专属 Host，不是 devapi）。
 
-**Q：放歌没声音 / 卡在「正在搜索」？**  
-A：酷狗那首歌没有免费源，固件会自动降级到翻唱或推荐歌单；如果一直卡住，说明网络到酷狗不通，换个网络试试。
+**Q：放歌没声音 / 卡在「正在搜索」？**
+A：那首歌免费源没有，固件会自动降级到翻唱或推荐歌单；一直卡住说明网络到音乐接口不通。
 
-**Q：分和秒为什么挨这么近？**  
-A：240 px 宽的屏放 3 组数字必须精打细算。v1.0.3 起按参考图重排：**时↔分留大间隔（约 50 px）、分↔秒紧贴（16 px）**，秒字号比时分小一号、底边对齐分钟底边；三组都是内容自适应宽度 + 链式排版，位数变多也不会叠字。
+**Q：为什么有些歌显示「暂无歌词」？**
+A：宁可没歌词也不串歌。歌词只认「同名 + 同歌手 + 时长接近」的候选，打分不够就不显示。
 
-**Q：刷机页地址以后还会变吗？**  
-A：不会了。刷机页已经挂到 GitHub Pages（仓库 Settings → Pages，源为 `main` 分支 `/docs`），地址固定为 <https://ba4qao.github.io/xiaozhi-esp32s3-lcdwiki/>，发版只换 `docs/manifest.json` 和 `fw/version.json`。
+**Q：分和秒为什么挨这么近？**
+A：240 px 宽的屏放 3 组数字必须精打细算：时↔分留大间隔、分↔秒贴紧，秒字号小一号、底边对齐；三组都是内容自适应宽度 + 链式排版。
 
 ---
 
 ## 在线刷机 / 固件下载
 
 - 网页一键刷机（**固定入口**）：<https://ba4qao.github.io/xiaozhi-esp32s3-lcdwiki/>
-- 备用 CDN 镜像（每次发版地址会变）：<https://aka.doubaocdn.com/s/FEKS2DJgJZ>
-- 刷机清单（分区表 + 各 bin 直链）：<https://aka.doubaocdn.com/s/Prs3hw3KZv>
-- 固件直链（app，0x20000）：<https://aka.doubaocdn.com/s/4qliRVU71c>
+- 2.8 寸刷机清单：<https://aka.doubaocdn.com/s/UoUIQUGPKq>
+- 4.0 寸刷机清单：<https://aka.doubaocdn.com/s/DwXyFOpERA>
+- 固件直链（2.8 寸 app，0x20000）：<https://aka.doubaocdn.com/s/yCzgnNFTbi>
+- 固件直链（4.0 寸 app，0x20000）：<https://aka.doubaocdn.com/s/7oiCltZBvo>
 - OTA 版本清单：<https://cdn.jsdelivr.net/gh/ba4qao/xiaozhi-esp32s3-lcdwiki@main/fw/version.json>
 
 ## 致谢
 
 - [78/xiaozhi-esp32](https://github.com/78/xiaozhi-esp32)（MIT）——语音框架、MCP、LVGL 显示层
-- [LCDWiki ES3C28P](http://www.lcdwiki.com/)——屏幕与板级资料
-- 和风天气、酷狗音乐公开接口
+- [LCDWiki](http://www.lcdwiki.com/)——屏幕与板级资料
+- 和风天气、酷狗 / 酷我 / 网易云音乐公开接口
 - 界面版式参考「小鹿 / 鹿戴马」固件
 
 ## 许可
 
-代码部分沿用 xiaozhi-esp32 的 MIT 许可；界面与板级改动（BA4QAO 自研部分）同样 MIT。  
+代码部分沿用 xiaozhi-esp32 的 MIT 许可；界面与板级改动（BA4QAO 自研部分）同样 MIT。
 **固件按现状提供，刷机有风险，自担。**
-
