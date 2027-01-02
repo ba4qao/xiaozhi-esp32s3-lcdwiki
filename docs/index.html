@@ -137,9 +137,60 @@
     </div>
     <ol>
       <li>浏览器打开顶栏那个 IP → 配置页：扫描选 WiFi、填城市名（经纬度自动算）</li>
-      <li>和风天气 Key / Host 填进「天气 / 万年历」卡片（免费申请，见 README；<b>固件里不带任何人的 Key 和城市，各填各的</b>）</li>
+      <li>和风天气 Key / Host 填进「天气 / 万年历」卡片（免费申请，<b>教程就在下一节</b>；固件里不带任何人的 Key 和城市，各填各的）</li>
       <li>屏幕想倒装就在「画面方向」里选 180°；说「你好小智」直接对话，说「下一首 / 停止播放」切歌停歌</li>
     </ol>
+  </div>
+
+  <div class="card">
+    <h2><span class="dot"></span>申请教程：天气 / 万年历 / 小智账号（都免费，约 10 分钟）</h2>
+    <div class="sub" style="margin-bottom:14px">
+      固件出厂<b>不带任何人的 Key、城市和账号</b>，所以这三样都要你自己申请、自己填。三样全免费，加起来十来分钟。
+    </div>
+
+    <div class="spec" style="margin-bottom:14px">
+      <div class="v" style="margin:0 0 10px">① 和风天气 Key + Host（必须 · 没填时天气和 AQI 显示 --）</div>
+      <ol>
+        <li>打开 <a href="https://dev.qweather.com" target="_blank" rel="noopener">dev.qweather.com</a>，注册并登录（个人开发者免费）</li>
+        <li>进 <a href="https://console.qweather.com" target="_blank" rel="noopener">console.qweather.com</a> →「项目管理」→「创建项目」→ 类型选 <b>Web API</b></li>
+        <li>在项目里复制 <b>API KEY</b>（32 位字符）</li>
+        <li>进「设置」记下你自己的 <b>API Host</b>，形如 <b>abcxyz.re.qweatherapi.com</b>（每个人都不一样，别用公共的 devapi）</li>
+        <li>浏览器打开设备 IP →「天气 / 万年历」卡片：天气 Key 粘 KEY、Host 粘 Host、城市只填中文城市名（例如 <b>南京</b>），保存重启</li>
+        <li>免费额度：个人版每天 1000 次；本固件每 10 分钟拉一次天气 + 空气，一天约 288 次，够用</li>
+      </ol>
+    </div>
+
+    <div class="spec" style="margin-bottom:14px">
+      <div class="v" style="margin:0 0 10px">② 聚合数据「老黄历」Key（可选 · 不填也能用）</div>
+      <ol>
+        <li>农历、节气、节假日、宜忌本来就是<b>离线内置表</b>，不填这个 Key 也照常显示</li>
+        <li>想让宜忌条目更全：打开 <a href="https://www.juhe.cn" target="_blank" rel="noopener">juhe.cn</a> 注册 → 完成实名认证</li>
+        <li>「数据中心」搜索 <b>老黄历</b> → 申请（有免费试用额度）→「我的接口」里复制 <b>AppKey</b></li>
+        <li>粘进配置页「聚合数据 Key」，保存重启。没填 Key 时固件直接跳过这条请求，不会卡、不会报错</li>
+      </ol>
+    </div>
+
+    <div class="spec">
+      <div class="v" style="margin:0 0 10px">③ 小智账号（必须 · 不绑就只能当天气钟）</div>
+      <ol>
+        <li>刷完开机、连上 WiFi 后，屏幕上会出现 <b>6 位激活码</b>（配置页里也能看到）</li>
+        <li>打开 <a href="https://xiaozhi.me" target="_blank" rel="noopener">xiaozhi.me</a> 注册 / 登录</li>
+        <li>「添加设备」→ 输入屏幕上的 6 位激活码 → 完成绑定</li>
+        <li>绑完可以挑音色、配角色设定；设备重启会自动带着这个账号上线</li>
+        <li>固件里<b>没有任何人的账号</b>，绑定关系存在服务器侧，换个人刷同一个固件就要重新绑自己的</li>
+      </ol>
+    </div>
+
+    <div class="grid" style="margin-top:14px">
+      <div class="spec">
+        <div class="k">全新刷机（网页刷机默认擦除 Flash）</div>
+        <div class="v" style="font-weight:400;font-size:13px;line-height:1.9">WiFi、Key、城市、账号全空，按上面三步从头配一遍</div>
+      </div>
+      <div class="spec">
+        <div class="k">之后升级（开机弹窗 / 配置页更新）</div>
+        <div class="v" style="font-weight:400;font-size:13px;line-height:1.9">只写 app 分区，<b>WiFi、Key、城市、账号全部保留</b>，不用重填</div>
+      </div>
+    </div>
   </div>
 
   <div class="card">
