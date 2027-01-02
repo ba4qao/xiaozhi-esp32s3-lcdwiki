@@ -1,18 +1,18 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang='zh-CN'>
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>小智 · 自研固件 1.1.1 | 网页刷机（2.8 寸 / 4.0 寸）</title>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<title>小智 · 自研固件 1.1.2 | 网页刷机（2.8 寸 / 4.0 寸）</title>
 <style>
   :root{
     --bg:#0f1115; --card:#181b22; --line:#2a2f3a; --txt:#e8ecf3; --dim:#98a2b3;
-    --green:#19c37d; --blue:#3b82f6; --amber:#f5a524;
+    --green:#19c37d; --amber:#f5a524;
   }
   *{box-sizing:border-box}
   body{
     margin:0; padding:0 18px 60px; background:radial-gradient(1200px 600px at 50% -10%,#1b2432 0%,var(--bg) 55%);
-    color:var(--txt); font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    color:var(--txt); font-family:-apple-system,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;
     -webkit-font-smoothing:antialiased;
   }
   .wrap{max-width:880px;margin:0 auto}
@@ -24,7 +24,7 @@
   h1{font-size:30px;margin:16px 0 8px;font-weight:800;letter-spacing:.5px}
   .sub{color:var(--dim);font-size:14px;line-height:1.9}
   .card{
-    background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,0)) ,var(--card);
+    background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,0)),var(--card);
     border:1px solid var(--line); border-radius:16px; padding:22px 22px 24px; margin:18px 0;
     box-shadow:0 12px 30px rgba(0,0,0,.35)
   }
@@ -48,12 +48,8 @@
   .shots{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
   .shots img{width:180px;border-radius:12px;border:1px solid var(--line)}
   .shot-cap{font-size:12px;color:var(--dim);text-align:center;margin-top:6px}
-  /* 型号选择 */
   .models{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:2px 0 18px}
-  .model{
-    cursor:pointer;border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:#12151b;
-    transition:.18s;position:relative
-  }
+  .model{cursor:pointer;border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:#12151b;transition:.18s}
   .model:hover{border-color:#3d4757}
   .model .m-title{font-size:15px;font-weight:800;color:#fff;display:flex;align-items:center;gap:8px}
   .model .m-desc{font-size:12.5px;color:var(--dim);line-height:1.8;margin-top:6px}
@@ -66,74 +62,65 @@
   .cur b{color:#fff}
   @media(max-width:640px){.grid{grid-template-columns:1fr}.models{grid-template-columns:1fr}h1{font-size:24px}.shots img{width:46%}}
 </style>
-<script type="module" src="https://unpkg.com/esp-web-tools@10.1.1/dist/web/install-button.js?module"></script>
+<script type='module' src='https://unpkg.com/esp-web-tools@10.1.1/dist/web/install-button.js?module'></script>
 </head>
 <body>
-<div class="wrap">
+<div class='wrap'>
   <header>
-    <span class="badge">BA4QAO 自研固件 · 1.1.1</span>
+    <span class='badge'>BA4QAO 自研固件 · 1.1.2</span>
     <h1>小智 · ESP32-S3 自研固件</h1>
-    <div class="sub">
-      天气万年历待机页 · 免费点歌（三源歌词校验）· 语音唤醒直连对话 · 网页配置（全新分组面板）· 开机自动查更新<br>
+    <div class='sub'>
+      天气万年历待机页 · 免费点歌（真律动音柱）· 语音唤醒直连对话 · 网页配置分组面板 · 断点续传自动更新<br>
       支持两块板：<b>2.8 寸 LCDWiki ES3C28P</b> / <b>4.0 寸 全动 ES3C40P</b>
     </div>
   </header>
 
-  <div class="card">
-    <h2><span class="dot"></span>第一步：选你的板子</h2>
-    <div class="models">
-      <div class="model active" data-model="m28">
-        <div class="m-title">2.8 寸 <span class="tag">LCDWiki ES3C28P</span><span class="tick">✓</span></div>
-        <div class="m-desc">240×320 ILI9341V · ES8311 · 16MB Flash / 8MB PSRAM<br>我自己一直在用的那块，功能全量验证过</div>
+  <div class='card'>
+    <h2><span class='dot'></span>第一步：选你的板子</h2>
+    <div class='models'>
+      <div class='model active' data-model='m28'>
+        <div class='m-title'>2.8 寸 <span class='tag'>LCDWiki ES3C28P</span><span class='tick'>✓</span></div>
+        <div class='m-desc'>240×320 ILI9341V · ES8311 · 16MB Flash / 8MB PSRAM<br>日常在用的那块，功能全量验证过</div>
       </div>
-      <div class="model" data-model="m40">
-        <div class="m-title">4.0 寸 <span class="tag new">全动 ES3C40P</span><span class="tick">✓</span></div>
-        <div class="m-desc">320×480 ST7796S · FT6336U 触摸 · ES8311<br>同一套界面按屏等比放大，<span class="warn">新版，实机待验证</span></div>
+      <div class='model' data-model='m40'>
+        <div class='m-title'>4.0 寸 <span class='tag new'>全动 ES3C40P</span><span class='tick'>✓</span></div>
+        <div class='m-desc'>320×480 ST7796S · FT6336U 触摸 · ES8311<br>同一套界面按屏等比放大</div>
       </div>
     </div>
-    <div class="cur">当前选择：<b id="modelName">2.8 寸 LCDWiki ES3C28P</b></div>
-
-    <div class="install">
-      <esp-web-install-button id="installer" manifest="manifest.json"></esp-web-install-button>
+    <div class='cur'>当前选择：<b id='modelName'>2.8 寸 LCDWiki ES3C28P</b></div>
+    <div class='install'>
+      <esp-web-install-button id='installer' manifest='manifest.json'></esp-web-install-button>
     </div>
-    <div class="hint">只支持 <b>Chrome / Edge 桌面版</b>（Web Serial），手机浏览器不行 · 换型号后按钮会自动切到对应固件</div>
+    <div class='hint'>只支持 <b>Chrome / Edge 桌面版</b>（Web Serial），手机浏览器不行 · 换型号后按钮会自动切到对应固件</div>
   </div>
 
-  <div class="card">
-    <h2><span class="dot"></span>三步刷完</h2>
+  <div class='card'>
+    <h2><span class='dot'></span>三步刷完</h2>
     <ol>
       <li>用 <b>数据线</b>（不是充电线）把板子插到电脑，设备管理器里能看到 <b>COM 口</b></li>
-      <li>点上面的绿色按钮 → 选 <b>USB 串行设备 (COMx)</b> → 再点「安装」</li>
+      <li>点上面的绿色按钮 → 选 <b>USB 串行设备 (COMx)</b> → 再点「开始刷机」</li>
       <li>等进度 100%，板子自动重启；顶栏出现 <b>设备 IP</b> 就说明进网了</li>
     </ol>
-    <div class="hint" style="margin-top:10px">
-      首次刷入会自动擦除 Flash，请先把 TF 卡里的东西留个备份；刷不进去就把串口驱动重装一次再试。
+    <div class='hint' style='margin-top:10px'>
+      首次刷入会自动擦除 Flash，先把 TF 卡里的东西留个备份；刷不进去就把串口驱动重装一次再试。
     </div>
   </div>
 
-  <div class="card">
-    <h2><span class="dot"></span>界面预览（2.8 寸实机截图）</h2>
-    <div class="shots">
-      <div>
-        <img src="https://aka.doubaocdn.com/s/IKWww9S05U" alt="待机页">
-        <div class="shot-cap">待机页：当前假期优先（元旦 第2天）</div>
-      </div>
-      <div>
-        <img src="https://aka.doubaocdn.com/s/lWpAd0CyUk" alt="播放页">
-        <div class="shot-cap">音乐播放页：歌词 + 彩色音柱</div>
-      </div>
-      <div>
-        <img src="https://aka.doubaocdn.com/s/HCBKmPuATl" alt="配置页">
-        <div class="shot-cap">网页配置页（输设备 IP 直接进）</div>
-      </div>
+  <div class='card'>
+    <h2><span class='dot'></span>界面预览（2.8 寸实机截图）</h2>
+    <div class='shots'>
+      <div><img src='https://aka.doubaocdn.com/s/IKWww9S05U' alt='待机页'><div class='shot-cap'>待机页：当前假期优先（元旦 第2天）</div></div>
+      <div><img src='https://aka.doubaocdn.com/s/lWpAd0CyUk' alt='播放页'><div class='shot-cap'>音乐播放页：歌词 + 彩色音柱</div></div>
+      <div><img src='https://aka.doubaocdn.com/s/HCBKmPuATl' alt='配置页'><div class='shot-cap'>网页配置页（输设备 IP 直接进）</div></div>
+      <div><img src='https://aka.doubaocdn.com/s/7tMddrndTp' alt='更新弹窗'><div class='shot-cap'>更新弹窗：说明区整行截断，按钮不再被压</div></div>
     </div>
   </div>
 
-  <div class="card">
-    <h2><span class="dot"></span>刷完怎么用</h2>
-    <div class="grid" style="margin-bottom:14px">
-      <div class="spec"><div class="k">配置页（直接输设备 IP，不用加端口）</div><div class="v">http://192.168.x.x</div></div>
-      <div class="spec"><div class="k">唤醒词</div><div class="v">你好小智（可改拼音）</div></div>
+  <div class='card'>
+    <h2><span class='dot'></span>刷完怎么用</h2>
+    <div class='grid' style='margin-bottom:14px'>
+      <div class='spec'><div class='k'>配置页（直接输设备 IP，不用加端口）</div><div class='v'>http://192.168.x.x</div></div>
+      <div class='spec'><div class='k'>唤醒词</div><div class='v'>你好小智（可改拼音）</div></div>
     </div>
     <ol>
       <li>浏览器打开顶栏那个 IP → 配置页：扫描选 WiFi、填城市名（经纬度自动算）</li>
@@ -142,79 +129,93 @@
     </ol>
   </div>
 
-  <div class="card">
-    <h2><span class="dot"></span>申请教程：天气 / 万年历 / 小智账号（都免费，约 10 分钟）</h2>
-    <div class="sub" style="margin-bottom:14px">
-      固件出厂<b>不带任何人的 Key、城市和账号</b>，这三样都要你自己申请、自己填。三样全免费，加起来十来分钟。
+  <div class='card'>
+    <h2><span class='dot'></span>申请教程：天气 / 万年历 / 小智账号（都免费，约 10 分钟）</h2>
+    <div class='sub' style='margin-bottom:14px'>
+      固件出厂<b>不带任何人的 Key、城市和账号</b>，这三样都要你自己申请、自己填，全免费。
     </div>
 
-    <div class="spec" style="margin-bottom:14px">
-      <div class="v" style="margin:0 0 10px">① 和风天气 Key + Host（必须 · 没填天气和 AQI 显示 --）</div>
+    <div class='spec' style='margin-bottom:14px'>
+      <div class='v' style='margin:0 0 10px'>① 和风天气 Key + Host（必须 · 没填天气和 AQI 显示 --）</div>
       <ol>
-        <li>打开 <a href="https://dev.qweather.com" target="_blank" rel="noopener">dev.qweather.com</a>，注册并登录（个人开发者免费）</li>
-        <li>进 <a href="https://console.qweather.com" target="_blank" rel="noopener">console.qweather.com</a> →「项目管理」→「创建项目」→ 类型选 <b>Web API</b></li>
+        <li>打开 <a href='https://dev.qweather.com' target='_blank' rel='noopener'>dev.qweather.com</a>，注册并登录（个人开发者免费）</li>
+        <li>进 <a href='https://console.qweather.com' target='_blank' rel='noopener'>console.qweather.com</a> →「项目管理」→「创建项目」→ 类型选 <b>Web API</b></li>
         <li>在项目里复制 <b>API KEY</b>（32 位字符）</li>
-        <li>进「设置」记下你自己的 <b>API Host</b>，形如 <b>abcxyz.re.qweatherapi.com</b>（每个人都不一样，别用公共的 devapi）</li>
-        <li>浏览器打开设备 IP →「天气 / 万年历」卡片：天气 Key 粘 KEY、Host 粘 Host、城市只填中文城市名（例如 <b>南京</b>），保存重启</li>
-        <li>免费额度：个人版每天 1000 次；本固件每 10 分钟拉一次天气 + 空气，一天约 288 次，够用</li>
+        <li>进「设置」记下你自己的 <b>API Host</b>，形如 <b>abcxyz.re.qweatherapi.com</b>（每人不同，别用公共的 devapi）</li>
+        <li>浏览器打开设备 IP →「天气与万年历」面板：天气 Key 粘 KEY、Host 粘 Host、城市只填中文城市名（例如 <b>南京</b>），保存重启</li>
+        <li>额度：个人版每天 1000 次；本固件每 10 分钟拉一次天气 + 空气，一天约 288 次，够用</li>
       </ol>
     </div>
 
-    <div class="spec" style="margin-bottom:14px">
-      <div class="v" style="margin:0 0 10px">② 聚合数据「老黄历」Key（可选 · 不填也能用）</div>
+    <div class='spec' style='margin-bottom:14px'>
+      <div class='v' style='margin:0 0 10px'>② 极速数据「黄历查询」appkey（可选 · 不填就用离线算法）</div>
       <ol>
-        <li>农历、节气、节假日、宜忌本来就是<b>离线内置表</b>，不填这个 Key 也照常显示</li>
-        <li>想让宜忌条目更全：打开 <a href="https://www.juhe.cn" target="_blank" rel="noopener">juhe.cn</a> 注册 → 完成实名认证</li>
-        <li>「数据中心」搜 <b>老黄历</b> → 申请（有免费试用额度）→「我的接口」里复制 <b>AppKey</b></li>
-        <li>粘进配置页「聚合数据 Key」，保存重启。没填 Key 时固件直接跳过这条请求，不会卡、不会报错</li>
+        <li>农历、节气、节假日、放假区间、宜忌本来就是<b>离线内置表</b>，不填 appkey 也照常显示</li>
+        <li>想让宜忌和通书逐条对齐，就申请极速数据（固件的万年历在线源<b>只有这一个</b>）：</li>
+      </ol>
+      <div class='spec' style='margin:10px 0;background:#0d1a15;border-color:rgba(25,195,125,.35)'>
+        <div class='k' style='color:#9ff0c4'>极速数据 · 黄历查询（数据 1900-2100 年 · 免费 100 次/天）</div>
+        <ol style='margin-top:8px'>
+          <li>打开 <a href='https://www.jisuapi.com' target='_blank' rel='noopener'>www.jisuapi.com</a> → 右上角「注册」，手机号注册登录</li>
+          <li>进「个人中心」→ 完成实名认证（个人免费，几分钟过）</li>
+          <li>在 API 市场搜 <b>黄历查询</b>（接口 <b>https://api.jisuapi.com/huangli/date</b>）→ 点「申请 / 添加到我的 API」</li>
+          <li>进「我的 API」→ 复制那串 <b>appkey</b></li>
+          <li>浏览器打开设备 IP →「天气与万年历」面板：把 appkey 粘进<b>「极速数据 万年历 appkey」</b>，保存重启</li>
+          <li>面板上的「检查万年历接口」会回显真实结果：通了显示农历 / 宜 / 忌；不通过会直接给原因（appkey 不对、没有该接口权限、免费额度用完、日期超出范围）</li>
+          <li>额度：免费会员 100 次/天；固件一天只查一次并缓存到当天，重启也不重复消耗</li>
+        </ol>
+        <div class='k' style='margin-top:8px'>注：聚合数据的老黄历数据只做到 2025 年，查 2026 及以后必然返回「217701 无数据」，所以本固件已不再支持聚合，只有极速数据。</div>
+      </div>
+      <ol start='3' style='margin-top:4px'>
+        <li>不填或查不到时，固件直接跳过这条请求，农历宜忌照旧走离线表，不会卡屏、不会报错</li>
       </ol>
     </div>
 
-    <div class="spec">
-      <div class="v" style="margin:0 0 10px">③ 小智账号（必须 · 不绑就只能当天气钟）</div>
+    <div class='spec'>
+      <div class='v' style='margin:0 0 10px'>③ 小智账号（必须 · 不绑就只能当天气钟）</div>
       <ol>
         <li>刷完开机、连上 WiFi 后，屏幕上会出现 <b>6 位激活码</b>（配置页里也能看到）</li>
-        <li>打开 <a href="https://xiaozhi.me" target="_blank" rel="noopener">xiaozhi.me</a> 注册 / 登录</li>
+        <li>打开 <a href='https://xiaozhi.me' target='_blank' rel='noopener'>xiaozhi.me</a> 注册 / 登录</li>
         <li>「添加设备」→ 输入屏幕上的 6 位激活码 → 完成绑定</li>
         <li>绑完可以挑音色、配角色设定；设备重启会自动带着这个账号上线</li>
-        <li>固件里<b>没有任何人的账号</b>，绑定关系存在服务器侧，换个人刷同一个固件就要重新绑自己的</li>
+        <li>固件里<b>没有任何人的账号</b>，绑定关系在服务器侧，换个人刷同一个固件就要重新绑自己的</li>
       </ol>
     </div>
 
-    <div class="grid" style="margin-top:14px">
-      <div class="spec">
-        <div class="k">全新刷机（网页刷机默认擦除 Flash）</div>
-        <div class="v" style="font-weight:400;font-size:13px;line-height:1.9">WiFi、Key、城市、账号全空，按上面三步从头配一遍</div>
+    <div class='grid' style='margin-top:14px'>
+      <div class='spec'>
+        <div class='k'>全新刷机（网页刷机默认擦除 Flash）</div>
+        <div class='v' style='font-weight:400;font-size:13px;line-height:1.9'>WiFi、Key、城市、账号全空，按上面三步从头配一遍</div>
       </div>
-      <div class="spec">
-        <div class="k">之后升级（开机弹窗 / 配置页更新）</div>
-        <div class="v" style="font-weight:400;font-size:13px;line-height:1.9">只写 app 分区，<b>WiFi、Key、城市、账号全部保留</b>，不用重填</div>
+      <div class='spec'>
+        <div class='k'>之后升级（开机弹窗 / 配置页更新）</div>
+        <div class='v' style='font-weight:400;font-size:13px;line-height:1.9'>只写 app 分区，<b>WiFi、Key、城市、账号全部保留</b>，不用重填</div>
       </div>
     </div>
   </div>
 
-  <div class="card">
-    <h2><span class="dot"></span>固件直链（手工 esptool 刷）</h2>
-    <div class="cur" style="text-align:left">下面的 app、源码包会跟着上面的型号切换；bootloader / 分区表 / 字库与唤醒词资源两块板通用。</div>
+  <div class='card'>
+    <h2><span class='dot'></span>固件直链（手工 esptool 刷）</h2>
+    <div class='cur' style='text-align:left'>下面的 app、源码包会跟着上面的型号切换；bootloader / 分区表 / 字库与唤醒词资源两块板通用。</div>
     <pre>esptool.py --chip esp32s3 -p COM6 -b 921600 write_flash \
   0x0      bootloader.bin \
   0x8000   partition-table.bin \
   0xd000   ota_data_initial.bin \
   0x20000  xiaozhi-app.bin \
   0x800000 assets.bin</pre>
-    <div class="grid" style="margin-top:12px">
-      <div class="spec"><div class="k">bootloader.bin → 0x0</div><div class="v"><a href="https://aka.doubaocdn.com/s/ktd02mqO4e">下载</a></div></div>
-      <div class="spec"><div class="k">partition-table.bin → 0x8000</div><div class="v"><a href="https://aka.doubaocdn.com/s/2VuGt9DKKK">下载</a></div></div>
-      <div class="spec"><div class="k">ota_data_initial.bin → 0xd000</div><div class="v"><a href="https://aka.doubaocdn.com/s/qlEOElxem1">下载</a></div></div>
-      <div class="spec"><div class="k">xiaozhi-app.bin → 0x20000</div><div class="v"><a id="appLink" href="https://aka.doubaocdn.com/s/wUtu6pGfAS">下载（2.8 寸）</a></div></div>
-      <div class="spec"><div class="k">assets.bin → 0x800000</div><div class="v"><a href="https://aka.doubaocdn.com/s/utImWYqIVF">下载</a></div></div>
-      <div class="spec"><div class="k">板级源码包</div><div class="v"><a id="srcLink" href="https://aka.doubaocdn.com/s/HnDVHwFuvX">下载（2.8 寸）</a></div></div>
-      <div class="spec"><div class="k">OTA 版本清单 version.json</div><div class="v"><a id="verLink" href="https://cdn.jsdelivr.net/gh/ba4qao/xiaozhi-esp32s3-lcdwiki@main/fw/version.json">查看</a></div></div>
+    <div class='grid' style='margin-top:12px'>
+      <div class='spec'><div class='k'>bootloader.bin → 0x0</div><div class='v'><a href='https://aka.doubaocdn.com/s/ktd02mqO4e'>下载</a></div></div>
+      <div class='spec'><div class='k'>partition-table.bin → 0x8000</div><div class='v'><a href='https://aka.doubaocdn.com/s/2VuGt9DKKK'>下载</a></div></div>
+      <div class='spec'><div class='k'>ota_data_initial.bin → 0xd000</div><div class='v'><a href='https://aka.doubaocdn.com/s/qlEOElxem1'>下载</a></div></div>
+      <div class='spec'><div class='k'>xiaozhi-app.bin → 0x20000</div><div class='v'><a id='appLink' href='https://aka.doubaocdn.com/s/mLhYFHVBDG'>下载（2.8 寸）</a></div></div>
+      <div class='spec'><div class='k'>assets.bin → 0x800000</div><div class='v'><a href='https://aka.doubaocdn.com/s/utImWYqIVF'>下载</a></div></div>
+      <div class='spec'><div class='k'>板级源码包</div><div class='v'><a id='srcLink' href='https://aka.doubaocdn.com/s/HnDVHwFuvX'>下载（2.8 寸）</a></div></div>
+      <div class='spec'><div class='k'>OTA 版本清单 version.json</div><div class='v'><a id='verLink' href='https://cdn.jsdelivr.net/gh/ba4qao/xiaozhi-esp32s3-lcdwiki@main/fw/version.json'>查看</a></div></div>
     </div>
   </div>
 
   <footer>
-    仓库：<a href="https://github.com/ba4qao/xiaozhi-esp32s3-lcdwiki">github.com/ba4qao/xiaozhi-esp32s3-lcdwiki</a><br>
+    仓库：<a href='https://github.com/ba4qao/xiaozhi-esp32s3-lcdwiki'>github.com/ba4qao/xiaozhi-esp32s3-lcdwiki</a><br>
     固件按现状提供，刷机有风险，自担 · MIT
   </footer>
 </div>
@@ -222,45 +223,87 @@
 <script>
   const MODELS = {
     m28: {
-      name: "2.8 寸 LCDWiki ES3C28P",
-      manifest: "manifest.json",
-      app: ["https://aka.doubaocdn.com/s/wUtu6pGfAS", "下载（2.8 寸）"],
-      src: ["https://aka.doubaocdn.com/s/HnDVHwFuvX", "下载（2.8 寸）"],
-      ver: "https://cdn.jsdelivr.net/gh/ba4qao/xiaozhi-esp32s3-lcdwiki@main/fw/version.json"
+      name: '2.8 寸 LCDWiki ES3C28P',
+      manifest: 'manifest.json',
+      app: ['https://aka.doubaocdn.com/s/mLhYFHVBDG', '下载（2.8 寸）'],
+      src: ['https://aka.doubaocdn.com/s/HnDVHwFuvX', '下载（2.8 寸）'],
+      ver: 'https://cdn.jsdelivr.net/gh/ba4qao/xiaozhi-esp32s3-lcdwiki@main/fw/version.json'
     },
     m40: {
-      name: "4.0 寸 全动 ES3C40P",
-      manifest: "manifest40.json",
-      app: ["https://aka.doubaocdn.com/s/VRuqp266bh", "下载（4.0 寸）"],
-      src: ["https://aka.doubaocdn.com/s/ZgPRwLdaH7", "下载（4.0 寸）"],
-      ver: "https://cdn.jsdelivr.net/gh/ba4qao/xiaozhi-esp32s3-lcdwiki@main/fw/version40.json"
+      name: '4.0 寸 全动 ES3C40P',
+      manifest: 'manifest40.json',
+      app: ['https://aka.doubaocdn.com/s/yH4C2VYVl1', '下载（4.0 寸）'],
+      src: ['https://aka.doubaocdn.com/s/ZgPRwLdaH7', '下载（4.0 寸）'],
+      ver: 'https://cdn.jsdelivr.net/gh/ba4qao/xiaozhi-esp32s3-lcdwiki@main/fw/version40.json'
     }
   };
-  let current = "m28";
+  let current = 'm28';
 
   function render() {
     const m = MODELS[current];
-    document.getElementById("modelName").textContent = m.name;
-    document.querySelectorAll(".model").forEach(el => {
-      el.classList.toggle("active", el.dataset.model === current);
+    document.getElementById('modelName').textContent = m.name;
+    document.querySelectorAll('.model').forEach(el => {
+      el.classList.toggle('active', el.dataset.model === current);
     });
-    // esp-web-tools 在渲染时读取 manifest，切换时整块重建按钮最稳
-    const old = document.getElementById("installer");
-    const fresh = document.createElement("esp-web-install-button");
-    fresh.id = "installer";
-    fresh.setAttribute("manifest", m.manifest);
+    const old = document.getElementById('installer');
+    const fresh = document.createElement('esp-web-install-button');
+    fresh.id = 'installer';
+    fresh.setAttribute('manifest', m.manifest);
     old.replaceWith(fresh);
-    const a = document.getElementById("appLink");
+    const a = document.getElementById('appLink');
     a.href = m.app[0]; a.textContent = m.app[1];
-    const s = document.getElementById("srcLink");
+    const s = document.getElementById('srcLink');
     s.href = m.src[0]; s.textContent = m.src[1];
-    document.getElementById("verLink").href = m.ver;
+    document.getElementById('verLink').href = m.ver;
   }
 
-  document.querySelectorAll(".model").forEach(el => {
-    el.addEventListener("click", () => { current = el.dataset.model; render(); });
+  document.querySelectorAll('.model').forEach(el => {
+    el.addEventListener('click', () => { current = el.dataset.model; render(); });
   });
   render();
+
+  // esp-web-tools 的按钮文字写死在它的 Shadow DOM 里（英文 Connect / Install…），
+  // 这里把 Shadow DOM 里的文本节点换成中文，按钮状态一变就再刷一遍。
+  const ZH = {
+    'Connect': '连接设备',
+    'Install': '开始刷机',
+    'Installing': '正在刷机…',
+    'Preparing installation': '准备刷机…',
+    'Downloading': '正在下载固件…',
+    'Cancel': '取消',
+    'Stop': '停止',
+    'Erase': '擦除设备',
+    'Erasing': '正在擦除…',
+    'Logs': '查看日志',
+    'Show Logs': '查看日志',
+    'Hide Logs': '收起日志',
+    'Reset': '重启设备',
+    'Disconnect': '断开连接',
+    'Connecting': '正在连接…',
+    'Initialize': '初始化…',
+    'No serial devices found': '没有找到串口设备',
+    'Plug in your device': '请插入设备',
+    'Close': '关闭',
+    'Install another device': '刷另一台设备'
+  };
+  function zhify(root) {
+    root.querySelectorAll('*').forEach(n => {
+      if (n.shadowRoot) zhify(n.shadowRoot);
+      n.childNodes.forEach(c => {
+        if (c.nodeType === 3) {
+          const t = c.textContent.trim();
+          if (ZH[t] && c.textContent !== ZH[t]) c.textContent = ZH[t];
+        }
+      });
+    });
+  }
+  function zhButtons() {
+    document.querySelectorAll('esp-web-install-button').forEach(b => {
+      if (b.shadowRoot) zhify(b.shadowRoot);
+    });
+  }
+  setInterval(zhButtons, 400);
+  zhButtons();
 </script>
 </body>
 </html>
