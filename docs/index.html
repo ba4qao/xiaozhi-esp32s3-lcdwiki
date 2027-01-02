@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>小智 · 自研固件 1.0.6 | 网页刷机（2.8 寸 / 4.0 寸）</title>
+<title>小智 · 自研固件 1.0.7 | 网页刷机（2.8 寸 / 4.0 寸）</title>
 <style>
   :root{
     --bg:#0f1115; --card:#181b22; --line:#2a2f3a; --txt:#e8ecf3; --dim:#98a2b3;
@@ -48,6 +48,7 @@
   .shots{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
   .shots img{width:180px;border-radius:12px;border:1px solid var(--line)}
   .shot-cap{font-size:12px;color:var(--dim);text-align:center;margin-top:6px}
+  /* 型号选择 */
   .models{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:2px 0 18px}
   .model{
     cursor:pointer;border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:#12151b;
@@ -70,7 +71,7 @@
 <body>
 <div class="wrap">
   <header>
-    <span class="badge">BA4QAO 自研固件 · 1.0.6</span>
+    <span class="badge">BA4QAO 自研固件 · 1.0.7</span>
     <h1>小智 · ESP32-S3 自研固件</h1>
     <div class="sub">
       天气万年历待机页 · 免费点歌（三源歌词校验）· 语音唤醒直连对话 · 网页配置 · 开机自动查更新<br>
@@ -93,7 +94,7 @@
     <div class="cur">当前选择：<b id="modelName">2.8 寸 LCDWiki ES3C28P</b></div>
 
     <div class="install">
-      <esp-web-install-button id="installer" manifest="https://aka.doubaocdn.com/s/UoUIQUGPKq"></esp-web-install-button>
+      <esp-web-install-button id="installer" manifest="manifest.json"></esp-web-install-button>
     </div>
     <div class="hint">只支持 <b>Chrome / Edge 桌面版</b>（Web Serial），手机浏览器不行 · 换型号后按钮会自动切到对应固件</div>
   </div>
@@ -136,8 +137,8 @@
     </div>
     <ol>
       <li>浏览器打开顶栏那个 IP → 配置页：扫描选 WiFi、填城市名（经纬度自动算）</li>
-      <li>和风天气 Key / Host 填进「天气 / 万年历」卡片（免费申请，见 README）</li>
-      <li>说「你好小智」直接对话；说「播放薛之谦的歌」整位歌手连播，说「下一首 / 停止播放」切歌停歌</li>
+      <li>和风天气 Key / Host 填进「天气 / 万年历」卡片（免费申请，见 README；<b>固件里不带任何人的 Key 和城市，各填各的</b>）</li>
+      <li>屏幕想倒装就在「画面方向」里选 180°；说「你好小智」直接对话，说「下一首 / 停止播放」切歌停歌</li>
     </ol>
   </div>
 
@@ -154,9 +155,9 @@
       <div class="spec"><div class="k">bootloader.bin → 0x0</div><div class="v"><a href="https://aka.doubaocdn.com/s/bk0pJczcuC">下载</a></div></div>
       <div class="spec"><div class="k">partition-table.bin → 0x8000</div><div class="v"><a href="https://aka.doubaocdn.com/s/8AhgRVxbbC">下载</a></div></div>
       <div class="spec"><div class="k">ota_data_initial.bin → 0xd000</div><div class="v"><a href="https://aka.doubaocdn.com/s/AYWskDx3m0">下载</a></div></div>
-      <div class="spec"><div class="k">xiaozhi-app.bin → 0x20000</div><div class="v"><a id="appLink" href="https://aka.doubaocdn.com/s/yCzgnNFTbi">下载（2.8 寸）</a></div></div>
+      <div class="spec"><div class="k">xiaozhi-app.bin → 0x20000</div><div class="v"><a id="appLink" href="https://aka.doubaocdn.com/s/Ssyd3RH4Vb">下载（2.8 寸）</a></div></div>
       <div class="spec"><div class="k">assets.bin → 0x800000</div><div class="v"><a href="https://aka.doubaocdn.com/s/SKXI8VCMak">下载</a></div></div>
-      <div class="spec"><div class="k">板级源码包</div><div class="v"><a id="srcLink" href="https://aka.doubaocdn.com/s/MVbavpuUpf">下载（2.8 寸）</a></div></div>
+      <div class="spec"><div class="k">板级源码包</div><div class="v"><a id="srcLink" href="https://aka.doubaocdn.com/s/qygaiUdhQN">下载（2.8 寸）</a></div></div>
       <div class="spec"><div class="k">OTA 版本清单 version.json</div><div class="v"><a id="verLink" href="https://cdn.jsdelivr.net/gh/ba4qao/xiaozhi-esp32s3-lcdwiki@main/fw/version.json">查看</a></div></div>
     </div>
   </div>
@@ -171,16 +172,16 @@
   const MODELS = {
     m28: {
       name: "2.8 寸 LCDWiki ES3C28P",
-      manifest: "https://aka.doubaocdn.com/s/UoUIQUGPKq",
-      app: ["https://aka.doubaocdn.com/s/yCzgnNFTbi", "下载（2.8 寸）"],
-      src: ["https://aka.doubaocdn.com/s/MVbavpuUpf", "下载（2.8 寸）"],
+      manifest: "manifest.json",
+      app: ["https://aka.doubaocdn.com/s/Ssyd3RH4Vb", "下载（2.8 寸）"],
+      src: ["https://aka.doubaocdn.com/s/qygaiUdhQN", "下载（2.8 寸）"],
       ver: "https://cdn.jsdelivr.net/gh/ba4qao/xiaozhi-esp32s3-lcdwiki@main/fw/version.json"
     },
     m40: {
       name: "4.0 寸 全动 ES3C40P",
-      manifest: "https://aka.doubaocdn.com/s/DwXyFOpERA",
-      app: ["https://aka.doubaocdn.com/s/7oiCltZBvo", "下载（4.0 寸）"],
-      src: ["https://aka.doubaocdn.com/s/NwqdHC72xV", "下载（4.0 寸）"],
+      manifest: "manifest40.json",
+      app: ["https://aka.doubaocdn.com/s/VV2DpJNVdY", "下载（4.0 寸）"],
+      src: ["https://aka.doubaocdn.com/s/5EfUBSN167", "下载（4.0 寸）"],
       ver: "https://cdn.jsdelivr.net/gh/ba4qao/xiaozhi-esp32s3-lcdwiki@main/fw/version40.json"
     }
   };
@@ -192,6 +193,7 @@
     document.querySelectorAll(".model").forEach(el => {
       el.classList.toggle("active", el.dataset.model === current);
     });
+    // esp-web-tools 在渲染时读取 manifest，切换时整块重建按钮最稳
     const old = document.getElementById("installer");
     const fresh = document.createElement("esp-web-install-button");
     fresh.id = "installer";
