@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>小智 · 自研固件 1.0.7 | 网页刷机（2.8 寸 / 4.0 寸）</title>
+<title>小智 · 自研固件 1.1.0 | 网页刷机（2.8 寸 / 4.0 寸）</title>
 <style>
   :root{
     --bg:#0f1115; --card:#181b22; --line:#2a2f3a; --txt:#e8ecf3; --dim:#98a2b3;
@@ -71,7 +71,7 @@
 <body>
 <div class="wrap">
   <header>
-    <span class="badge">BA4QAO 自研固件 · 1.0.7</span>
+    <span class="badge">BA4QAO 自研固件 · 1.1.0</span>
     <h1>小智 · ESP32-S3 自研固件</h1>
     <div class="sub">
       天气万年历待机页 · 免费点歌（三源歌词校验）· 语音唤醒直连对话 · 网页配置 · 开机自动查更新<br>
@@ -115,15 +115,15 @@
     <h2><span class="dot"></span>界面预览（2.8 寸实机截图）</h2>
     <div class="shots">
       <div>
-        <img src="https://aka.doubaocdn.com/s/edFHe01RF8" alt="待机页">
-        <div class="shot-cap">待机页：天气 + 万年历 + 宜忌滚动</div>
+        <img src="https://aka.doubaocdn.com/s/OspywaYLY1" alt="待机页">
+        <div class="shot-cap">待机页：当前假期优先（元旦 第2天）</div>
       </div>
       <div>
         <img src="https://aka.doubaocdn.com/s/lWpAd0CyUk" alt="播放页">
         <div class="shot-cap">音乐播放页：歌词 + 彩色音柱</div>
       </div>
       <div>
-        <img src="https://aka.doubaocdn.com/s/MUgZGEd6CH" alt="配置页">
+        <img src="https://aka.doubaocdn.com/s/UPGlP9lhYw" alt="配置页">
         <div class="shot-cap">网页配置页（输设备 IP 直接进）</div>
       </div>
     </div>
@@ -137,7 +137,7 @@
     </div>
     <ol>
       <li>浏览器打开顶栏那个 IP → 配置页：扫描选 WiFi、填城市名（经纬度自动算）</li>
-      <li>和风天气 Key / Host 填进「天气 / 万年历」卡片（免费申请，<b>教程就在下一节</b>；固件里不带任何人的 Key 和城市，各填各的）</li>
+      <li>和风天气 Key / Host 填进「天气 / 万年历」卡片（免费申请，<b>教程就在下面一节</b>；固件里不带任何人的 Key 和城市，各填各的）</li>
       <li>屏幕想倒装就在「画面方向」里选 180°；说「你好小智」直接对话，说「下一首 / 停止播放」切歌停歌</li>
     </ol>
   </div>
@@ -145,11 +145,11 @@
   <div class="card">
     <h2><span class="dot"></span>申请教程：天气 / 万年历 / 小智账号（都免费，约 10 分钟）</h2>
     <div class="sub" style="margin-bottom:14px">
-      固件出厂<b>不带任何人的 Key、城市和账号</b>，所以这三样都要你自己申请、自己填。三样全免费，加起来十来分钟。
+      固件出厂<b>不带任何人的 Key、城市和账号</b>，这三样都要你自己申请、自己填。三样全免费，加起来十来分钟。
     </div>
 
     <div class="spec" style="margin-bottom:14px">
-      <div class="v" style="margin:0 0 10px">① 和风天气 Key + Host（必须 · 没填时天气和 AQI 显示 --）</div>
+      <div class="v" style="margin:0 0 10px">① 和风天气 Key + Host（必须 · 没填天气和 AQI 显示 --）</div>
       <ol>
         <li>打开 <a href="https://dev.qweather.com" target="_blank" rel="noopener">dev.qweather.com</a>，注册并登录（个人开发者免费）</li>
         <li>进 <a href="https://console.qweather.com" target="_blank" rel="noopener">console.qweather.com</a> →「项目管理」→「创建项目」→ 类型选 <b>Web API</b></li>
@@ -165,8 +165,9 @@
       <ol>
         <li>农历、节气、节假日、宜忌本来就是<b>离线内置表</b>，不填这个 Key 也照常显示</li>
         <li>想让宜忌条目更全：打开 <a href="https://www.juhe.cn" target="_blank" rel="noopener">juhe.cn</a> 注册 → 完成实名认证</li>
-        <li>「数据中心」搜索 <b>老黄历</b> → 申请（有免费试用额度）→「我的接口」里复制 <b>AppKey</b></li>
+        <li>「数据中心」搜 <b>老黄历</b> → 申请（有免费试用额度）→「我的接口」里复制 <b>AppKey</b></li>
         <li>粘进配置页「聚合数据 Key」，保存重启。没填 Key 时固件直接跳过这条请求，不会卡、不会报错</li>
+        <li>新版 1.1.0 多了一个「检查万年历接口」按钮：粘完 Key 点一下就真发一次请求，成功/失败、错误码原因都写在下面的结果框里</li>
       </ol>
     </div>
 
@@ -203,12 +204,12 @@
   0x20000  xiaozhi-app.bin \
   0x800000 assets.bin</pre>
     <div class="grid" style="margin-top:12px">
-      <div class="spec"><div class="k">bootloader.bin → 0x0</div><div class="v"><a href="https://aka.doubaocdn.com/s/bk0pJczcuC">下载</a></div></div>
-      <div class="spec"><div class="k">partition-table.bin → 0x8000</div><div class="v"><a href="https://aka.doubaocdn.com/s/8AhgRVxbbC">下载</a></div></div>
-      <div class="spec"><div class="k">ota_data_initial.bin → 0xd000</div><div class="v"><a href="https://aka.doubaocdn.com/s/AYWskDx3m0">下载</a></div></div>
-      <div class="spec"><div class="k">xiaozhi-app.bin → 0x20000</div><div class="v"><a id="appLink" href="https://aka.doubaocdn.com/s/Ssyd3RH4Vb">下载（2.8 寸）</a></div></div>
-      <div class="spec"><div class="k">assets.bin → 0x800000</div><div class="v"><a href="https://aka.doubaocdn.com/s/SKXI8VCMak">下载</a></div></div>
-      <div class="spec"><div class="k">板级源码包</div><div class="v"><a id="srcLink" href="https://aka.doubaocdn.com/s/qygaiUdhQN">下载（2.8 寸）</a></div></div>
+      <div class="spec"><div class="k">bootloader.bin → 0x0</div><div class="v"><a href="https://aka.doubaocdn.com/s/nPIQwVHx1l">下载</a></div></div>
+      <div class="spec"><div class="k">partition-table.bin → 0x8000</div><div class="v"><a href="https://aka.doubaocdn.com/s/xD6RqYWWbx">下载</a></div></div>
+      <div class="spec"><div class="k">ota_data_initial.bin → 0xd000</div><div class="v"><a href="https://aka.doubaocdn.com/s/uOi6SPgDrr">下载</a></div></div>
+      <div class="spec"><div class="k">xiaozhi-app.bin → 0x20000</div><div class="v"><a id="appLink" href="https://aka.doubaocdn.com/s/BxUo32oDXU">下载（2.8 寸）</a></div></div>
+      <div class="spec"><div class="k">assets.bin → 0x800000</div><div class="v"><a href="https://aka.doubaocdn.com/s/Tq3N7HD6Oc">下载</a></div></div>
+      <div class="spec"><div class="k">板级源码包</div><div class="v"><a id="srcLink" href="https://aka.doubaocdn.com/s/kmqoWiE7bt">下载（2.8 寸）</a></div></div>
       <div class="spec"><div class="k">OTA 版本清单 version.json</div><div class="v"><a id="verLink" href="https://cdn.jsdelivr.net/gh/ba4qao/xiaozhi-esp32s3-lcdwiki@main/fw/version.json">查看</a></div></div>
     </div>
   </div>
@@ -224,15 +225,15 @@
     m28: {
       name: "2.8 寸 LCDWiki ES3C28P",
       manifest: "manifest.json",
-      app: ["https://aka.doubaocdn.com/s/Ssyd3RH4Vb", "下载（2.8 寸）"],
-      src: ["https://aka.doubaocdn.com/s/qygaiUdhQN", "下载（2.8 寸）"],
+      app: ["https://aka.doubaocdn.com/s/BxUo32oDXU", "下载（2.8 寸）"],
+      src: ["https://aka.doubaocdn.com/s/kmqoWiE7bt", "下载（2.8 寸）"],
       ver: "https://cdn.jsdelivr.net/gh/ba4qao/xiaozhi-esp32s3-lcdwiki@main/fw/version.json"
     },
     m40: {
       name: "4.0 寸 全动 ES3C40P",
       manifest: "manifest40.json",
-      app: ["https://aka.doubaocdn.com/s/VV2DpJNVdY", "下载（4.0 寸）"],
-      src: ["https://aka.doubaocdn.com/s/5EfUBSN167", "下载（4.0 寸）"],
+      app: ["https://aka.doubaocdn.com/s/xAFCIhhsmz", "下载（4.0 寸）"],
+      src: ["https://aka.doubaocdn.com/s/e74THUhKsG", "下载（4.0 寸）"],
       ver: "https://cdn.jsdelivr.net/gh/ba4qao/xiaozhi-esp32s3-lcdwiki@main/fw/version40.json"
     }
   };
