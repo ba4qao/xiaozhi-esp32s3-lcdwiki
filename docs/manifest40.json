@@ -1,6 +1,6 @@
 {
   "name": "小智 4.0寸 ESP32-S3 自研固件 (BA4QAO · 全动 ES3C40P)",
-  "version": "1.1.5",
+  "version": "1.1.6",
   "home_assistant_domain": "xiaozhi-esp32s3-lcdwiki",
   "new_install_prompt_erase": true,
   "improv": false,
@@ -21,7 +21,7 @@
           "offset": 53248
         },
         {
-          "path": "https://aka.doubaocdn.com/s/2mnrjU5iFt",
+          "path": "https://aka.doubaocdn.com/s/Z2s5QDF23c",
           "offset": 131072
         },
         {
